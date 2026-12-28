@@ -2,104 +2,308 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rosemary's Store: The Fruity Puppy Tarot</title>
-<meta name="description" content="The Fruity Puppy Tarot deck and card art merch, from Rosemary's booth in the Outlet Mall.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rosemary's Tarot Shop | Fruity Puppy Outlet Mall</title>
+<meta name="description" content="The Fruity Puppy Tarot deck, card art prints and the mystical drop, from Rosemary's tarot shop in the Fruity Puppy Outlet Mall.">
+<meta name="theme-color" content="#1c0f2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1c0f2e;--plum:#3b1d5e;--pink:#ff7eb6;--teal:#17b8a6;--gold:#e8b860;--cream:#fff6e8}
-*{box-sizing:border-box}
-body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--cream);
-background:radial-gradient(1200px 700px at 50% -10%,#5b2a86 0%,var(--plum) 45%,var(--ink) 100%);min-height:100vh}
-main{max-width:920px;margin:0 auto;padding:28px 18px 60px}
-h1{font-size:clamp(32px,7vw,54px);margin:10px 0 4px;text-align:center;color:var(--gold)}
-.sub{text-align:center;font-size:19px;margin:0 0 8px}
-.sub b{color:var(--pink)}
-.hero{display:grid;grid-template-columns:1fr;gap:20px;align-items:center;margin:26px 0}
-@media(min-width:700px){.hero{grid-template-columns:300px 1fr}}
-.hero img{width:100%;max-width:320px;margin:0 auto;display:block;border-radius:18px;border:3px solid var(--gold);
-box-shadow:0 18px 44px rgba(0,0,0,.55)}
-.panel{background:rgba(28,15,46,.72);border:2px solid rgba(232,184,96,.55);border-radius:20px;padding:22px}
-.panel h2{margin:0 0 8px;color:var(--gold);font-size:28px}
-.panel p{font-size:18px;line-height:1.55;margin:8px 0}
-.price{font-size:22px;color:var(--pink);font-weight:bold}
-button{font-family:inherit;font-size:18px;font-weight:bold;border-radius:14px;padding:15px 18px;cursor:pointer;border:2px solid var(--gold)}
-.primary{background:linear-gradient(135deg,var(--pink),#ff9d5c);color:var(--ink);width:100%}
-.primary:disabled{opacity:.65;cursor:default}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin-top:18px}
-.card{background:rgba(28,15,46,.72);border:2px solid rgba(232,184,96,.45);border-radius:16px;padding:12px;text-align:center}
-.card img{width:100%;border-radius:10px;display:block}
-.card h3{margin:10px 0 2px;font-size:17px;color:var(--gold)}
-.card p{margin:2px 0 10px;font-size:15px;opacity:.9}
-.card button{width:100%;padding:10px;font-size:15px;background:transparent;color:var(--cream)}
-.card button:disabled{opacity:.6;cursor:default}
-h2.section{color:var(--gold);font-size:30px;margin:40px 0 4px;text-align:center}
-p.section-sub{text-align:center;font-size:17px;margin:0}
-.note{font-size:15px;opacity:.85;text-align:center;margin-top:26px;line-height:1.5}
-a{color:var(--teal)}
-.topnav{text-align:center;font-size:17px}
+:root{--ink:#14091f;--plum:#1c0f2e;--purple:#3b1d5e;--velvet:#2a1245;--teal:#0f4a4c;--teal2:#17b8a6;
+--gold:#e8b860;--gold2:#ffd98a;--pink:#ff7eb6;--cream:#fff6e8;--muted:#cdb9e0}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--cream);background:var(--plum);
+padding-bottom:120px;overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+/* night sky, the same sky every card is painted under */
+.sky{position:fixed;inset:0;z-index:-1;background:
+radial-gradient(900px 520px at 80% -8%,rgba(255,126,182,.22),transparent 60%),
+radial-gradient(800px 600px at 0% 20%,rgba(23,184,166,.16),transparent 60%),
+linear-gradient(180deg,#2a1245 0%,var(--plum) 48%,var(--ink) 100%)}
+.sky:before{content:"";position:absolute;inset:0;opacity:.55;background-image:
+radial-gradient(1.4px 1.4px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 33% 8%,#fff 50%,transparent 51%),
+radial-gradient(1.2px 1.2px at 58% 22%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 76% 12%,#fff 50%,transparent 51%),
+radial-gradient(1.6px 1.6px at 90% 30%,#ffd98a 50%,transparent 51%),radial-gradient(1px 1px at 22% 40%,#fff 50%,transparent 51%),
+radial-gradient(1.2px 1.2px at 68% 46%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 44% 60%,#fff 50%,transparent 51%);
+animation:twinkle 6s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.25}}
+
+/* mall chrome, same shape as every unit in the mall */
+.mallnav{position:sticky;top:10px;z-index:20;display:flex;justify-content:center;margin:10px auto 0;width:max-content;max-width:94vw;
+background:rgba(255,246,232,.92);border-radius:999px;padding:5px;gap:4px;box-shadow:0 8px 24px rgba(0,0,0,.35);
+font:600 14px Inter,sans-serif;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.mallnav a,.mallnav span{padding:8px 12px;border-radius:999px;color:#3a2a4a;text-decoration:none;white-space:nowrap}
+.mallnav span{background:var(--purple);color:#fff}
+.hallbar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+background:rgba(20,9,31,.96);border-top:1px solid rgba(232,184,96,.35);text-align:center}
+.hallbar .back{display:inline-block;font:600 14px Inter,sans-serif;color:var(--muted);text-decoration:none;margin-bottom:8px}
+.hallbar .pair{display:flex;gap:10px}
+.hallbar .pair a{flex:1;padding:12px;border-radius:999px;background:rgba(255,246,232,.95);color:#24163a;
+font:600 15px Inter,sans-serif;text-decoration:none;box-shadow:0 4px 0 rgba(0,0,0,.35)}
+
+main{max-width:980px;margin:0 auto;padding:0 16px}
+.eyebrow{font:800 12px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0}
+.voice{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic}
+
+/* storefront sign */
+.sign{text-align:center;padding:34px 0 6px}
+.sign h1{font-size:clamp(40px,12vw,76px);line-height:.95;letter-spacing:.04em;
+background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,#b07a2e);-webkit-background-clip:text;background-clip:text;color:transparent;
+filter:drop-shadow(0 3px 0 rgba(0,0,0,.45)) drop-shadow(0 0 22px rgba(232,184,96,.35))}
+.sign .plate{display:inline-block;margin-top:10px;padding:6px 18px;border:2px solid var(--gold);border-radius:8px;
+background:var(--teal);font:800 14px Cinzel,serif;letter-spacing:.22em;color:var(--cream);box-shadow:inset 0 0 0 3px rgba(0,0,0,.25)}
+.sign .voice{font-size:22px;color:var(--pink);margin:14px auto 0;max-width:520px;line-height:1.3}
+
+/* hero product: the deck */
+.deckhero{position:relative;margin:26px 0 0;border-radius:28px;padding:22px 18px 22px;
+background:linear-gradient(160deg,rgba(59,29,94,.9),rgba(15,74,76,.75));border:2px solid rgba(232,184,96,.7);
+box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 0 0 6px rgba(20,9,31,.35);overflow:hidden}
+.deckhero:after{content:"";position:absolute;inset:8px;border:1px solid rgba(232,184,96,.35);border-radius:22px;pointer-events:none}
+.fan{position:relative;height:290px;margin:4px auto 10px;max-width:420px}
+.fan img{position:absolute;left:50%;top:14px;width:142px;border-radius:10px;border:2px solid var(--gold);
+box-shadow:0 14px 30px rgba(0,0,0,.6)}
+.fan img:nth-child(1){transform:translateX(-50%) translateX(-118px) translateY(26px) rotate(-20deg) scale(.82)}
+.fan img:nth-child(2){transform:translateX(-50%) translateX(118px) translateY(26px) rotate(20deg) scale(.82)}
+.fan img:nth-child(3){transform:translateX(-50%) translateX(-64px) translateY(6px) rotate(-10deg) scale(.92)}
+.fan img:nth-child(4){transform:translateX(-50%) translateX(64px) translateY(6px) rotate(10deg) scale(.92)}
+.fan img:nth-child(5){transform:translateX(-50%);z-index:2;box-shadow:0 20px 40px rgba(0,0,0,.7),0 0 40px rgba(232,184,96,.35)}
+.fan .artswap{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border:0;box-shadow:none;transform:none;left:0}
+.deckhero h2{font-size:clamp(26px,7vw,40px);color:var(--cream);text-align:center;margin-top:10px}
+.deckhero .lede{text-align:center;color:var(--muted);font-size:16px;line-height:1.5;margin:8px auto 0;max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 0;padding:0;list-style:none}
+.bigprice{text-align:center;margin:16px 0 0;font:800 34px Inter,sans-serif;color:var(--gold2)}
+.bigprice small{font:600 13px Inter,sans-serif;color:var(--muted)}
+.chips li{background:rgba(255,246,232,.12);border:1px solid rgba(232,184,96,.5);border-radius:999px;padding:7px 12px;font-size:13px}
+.chips b{color:var(--gold2)}
+.buyrow{display:flex;gap:10px;margin-top:18px;align-items:stretch}
+.btn{appearance:none;border:0;border-radius:999px;padding:15px 18px;font:800 16px Inter,sans-serif;cursor:pointer;text-decoration:none;
+display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+.btn.gold{flex:1.4;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1430;box-shadow:0 5px 0 #8a5a1c}
+.btn.ghost{flex:1;background:rgba(255,246,232,.95);color:#2a1430;box-shadow:0 5px 0 rgba(0,0,0,.35)}
+.btn:disabled{cursor:default;filter:saturate(.7)}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 #8a5a1c}
+
+.sechead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:46px 0 14px}
+.sechead h2{font-size:clamp(22px,6vw,30px);color:var(--gold2)}
+.sechead .count{font-size:13px;color:var(--muted);white-space:nowrap}
+
+/* mystical drop: product tiles with mockups */
+.shelf{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:760px){.shelf{grid-template-columns:repeat(4,1fr)}}
+.prod{background:rgba(255,246,232,.06);border:1px solid rgba(232,184,96,.35);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.stage{position:relative;aspect-ratio:1/1;background:radial-gradient(circle at 50% 38%,#4a2470,#1c0f2e 75%);display:grid;place-items:center;overflow:hidden}
+.stage .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.meta{padding:12px 12px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.meta h3{font-size:15px;line-height:1.2;color:var(--cream)}
+.meta p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.4;flex:1}
+.meta .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
+.price{font:800 17px Inter,sans-serif;color:var(--gold2)}
+.mini{white-space:nowrap;appearance:none;border:0;border-radius:999px;padding:9px 12px;font:800 12.5px Inter,sans-serif;background:var(--pink);color:#2a1430;cursor:pointer}
+.mini:disabled{background:rgba(255,246,232,.14);color:var(--muted);cursor:default}
+/* mockup pieces */
+.mock{position:relative;width:76%;height:76%}
+.mock svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5))}
+.mock .on{position:absolute;object-fit:cover;border-radius:3px}
+.m-poster .mat{position:absolute;left:18%;top:4%;width:64%;height:92%;background:#1c0f2e;border:6px solid #f3e7d3;box-shadow:0 14px 24px rgba(0,0,0,.55);display:grid;place-items:center}
+.m-poster .mat img{width:78%;border-radius:4px}
+.m-sticker img{position:absolute;left:24%;top:6%;width:52%;border:5px solid #fff;border-radius:12px;transform:rotate(-8deg);box-shadow:0 10px 20px rgba(0,0,0,.5)}
+.m-sticker .holo{position:absolute;left:24%;top:6%;width:52%;height:88%;border-radius:12px;transform:rotate(-8deg);mix-blend-mode:screen;opacity:.55;
+background:linear-gradient(115deg,transparent 30%,#7fffe9 42%,#ff9de0 50%,#fff59b 58%,transparent 70%);background-size:250% 100%;animation:holo 3.5s linear infinite}
+@keyframes holo{from{background-position:120% 0}to{background-position:-120% 0}}
+.m-tapestry .rod{position:absolute;left:12%;right:12%;top:3%;height:4px;background:#c9a56a;border-radius:2px}
+.m-tapestry img{position:absolute;left:18%;top:5%;width:64%;height:92%;object-fit:cover;object-position:50% 30%;box-shadow:0 14px 24px rgba(0,0,0,.55)}
+
+/* card prints: swipe rail instead of a 22 tile wall */
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:46%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
+padding:4px 16px 14px;margin:0 -16px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+@media(min-width:760px){.rail{grid-auto-columns:22%}}
+.print{scroll-snap-align:start;background:rgba(255,246,232,.06);border:1px solid rgba(232,184,96,.35);border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.print .matte{background:#1c0f2e;border-radius:10px;padding:10px;box-shadow:inset 0 0 0 2px rgba(232,184,96,.25)}
+.print img{border-radius:6px;width:100%;aspect-ratio:1000/1714;object-fit:cover}
+.print h3{font-size:14px;color:var(--cream)}
+.print small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.print .row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.swipehint{font-size:13px;color:var(--muted);margin:-6px 0 8px}
+
+/* reading counter */
+.counter{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;border-radius:24px;padding:16px;
+background:linear-gradient(150deg,rgba(15,74,76,.9),rgba(42,18,69,.9));border:2px solid var(--teal2)}
+.counter img{width:120px;aspect-ratio:2/3;object-fit:cover;border-radius:14px;border:2px solid var(--gold)}
+.counter .voice{font-size:20px;line-height:1.3;margin:0 0 8px;color:var(--cream)}
+.counter .tag{font:800 13px Inter,sans-serif;color:var(--gold2);letter-spacing:.06em}
+.counter .btn{margin-top:12px;width:100%}
+
+/* next door */
+.door{display:flex;gap:14px;align-items:center;margin-top:18px;padding:16px;border-radius:22px;text-decoration:none;
+background:repeating-linear-gradient(90deg,rgba(232,184,96,.08) 0 2px,transparent 2px 14px),#24123a;border:1px dashed rgba(232,184,96,.6)}
+.door .knob{flex:none;width:54px;height:54px;border-radius:14px;background:radial-gradient(circle at 30% 30%,#ffd98a,#8a5a1c);display:grid;place-items:center;
+font:800 24px Cinzel,serif;color:#2a1430}
+.door h3{font-size:18px;color:var(--gold2)}
+.door p{margin:4px 0 0;font-size:13.5px;color:var(--muted);line-height:1.4}
+.fine{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.6;margin:36px auto 0;max-width:560px}
 </style>
 </head>
 <body>
-<main>
-  <p class="topnav"><a href="index.html">Back to Rosemary's booth</a> &middot; <a href="https://outletmall.space">The Outlet Mall</a></p>
-  <h1>Rosemary's Store</h1>
-  <p class="sub">Take the deck home, honey. <b>The Fruity Puppy Tarot</b>, all 22 Major Arcana starring the crew.</p>
+<div class="sky" aria-hidden="true"></div>
 
-  <section class="hero">
-    <img src="cards/back.webp" alt="Fruity Puppy Tarot card back, Ipo in a fruit and hibiscus medallion">
-    <div class="panel" data-merch-slot="printed-deck">
-      <h2>The Printed Deck</h2>
-      <p>22 Major Arcana, tall portrait cards, matching purple, teal, pink and gold frame, Big Island jungle and volcano on every card. Jessie is The Fool, Ipo is The Empress, 4Waze is The World. Rosemary reads them in the booth, you shuffle them at home.</p>
-      <p class="price">Price coming from Jessie</p>
-      <button class="primary" data-buy="printed-deck" disabled>Opening soon</button>
+<nav class="mallnav" aria-label="Where you are">
+  <a href="https://outletmall.space">&larr; Hallway</a>
+  <span>Rosemary's</span>
+  <a href="index.html">The booth &rarr;</a>
+</nav>
+
+<main>
+  <header class="sign">
+    <p class="eyebrow">Outlet Mall &middot; Tarot shop</p>
+    <h1>Rosemary's</h1>
+    <div class="plate">THE FRUITY PUPPY TAROT</div>
+    <p class="voice">"Take the deck home, honey. The crew comes with it."</p>
+  </header>
+
+  <!-- Hero product: the printed deck -->
+  <section class="deckhero" data-merch-slot="printed-deck" aria-label="The printed deck">
+    <div class="fan" id="deckFan">
+      <img src="cards/16.webp" alt="">
+      <img src="cards/17.webp" alt="">
+      <img src="cards/00.webp" alt="">
+      <img src="cards/03.webp" alt="">
+      <img src="cards/back.webp" alt="The Fruity Puppy Tarot, card back on top of the fan">
+    </div>
+    <p class="eyebrow" style="text-align:center">The deck</p>
+    <h2>The Printed Deck</h2>
+    <p class="lede">All 22 Major Arcana starring the crew, Big Island jungle and volcano on every card, in a tarot tuck box. Jessie is The Fool, Ipo is The Empress, 4Waze is The World.</p>
+    <ul class="chips">
+      <li><b>22</b> Major Arcana</li><li>Tarot size <b>2.75 x 4.75 in</b></li><li>Tuck box</li>
+    </ul>
+    <p class="bigprice"><span data-price="printed-deck">$15.99</span> <small>the whole deck</small></p>
+    <div class="buyrow">
+      <button class="btn gold" data-buy="printed-deck" disabled>Opening soon</button>
+      <a class="btn ghost" href="index.html">Free reading</a>
     </div>
   </section>
 
-  <h2 class="section">Card Art Prints</h2>
-  <p class="section-sub">Pick your card. Posters, tees and stickers are being stocked by the merch crew.</p>
-  <div class="grid" id="prints"></div>
+  <div class="sechead"><h2>The Mystical Drop</h2><span class="count" id="dropCount"></span></div>
+  <div class="shelf" id="drop"></div>
 
-  <h2 class="section">A Deeper Reading</h2>
-  <div class="panel" data-merch-slot="paid-reading" style="margin-top:16px">
-    <p>Your first reading with Rosemary is free, one card or past, present, future, right in the booth. After that each reading costs 25 Kudoken, priced like a bucket of bait in Fish Hawaii, charged in-game for now.</p>
-    <p class="price">First reading free, then 25 Kudoken</p>
-    <button class="primary" onclick="location.href='index.html'">Sit with Rosemary</button>
-  </div>
+  <div class="sechead"><h2>Card Art Prints</h2><span class="count">8 x 10 matte poster</span></div>
+  <p class="swipehint">Swipe the rail and pick your card.</p>
+  <div class="rail" id="prints"></div>
 
-  <p class="note">Prices and checkout open when Jessie sets them. Readings are for reflection and entertainment, not medical, legal, or money decisions.<br>
-  <a href="index.html">Get your free reading in the booth</a> &middot; <a href="https://outletmall.space">outletmall.space</a></p>
+  <div class="sechead"><h2>A Deeper Reading</h2><span class="count">At the booth</span></div>
+  <section class="counter" data-merch-slot="paid-reading">
+    <img src="rosemary.webp" alt="Rosemary Tarot, silver hair, round glasses, turquoise beads">
+    <div>
+      <p class="voice">"First one's on me. After that, a little Kudoken keeps the lanterns lit."</p>
+      <p class="tag">FIRST READING FREE &middot; THEN 25 KUDOKEN</p>
+      <a class="btn gold" href="index.html" style="width:100%">Sit with Rosemary</a>
+    </div>
+  </section>
+
+  <a class="door" id="nextDoor" href="#" aria-label="Next door: Future Ancients">
+    <div class="knob">FA</div>
+    <div><h3>Next door: Future Ancients &rarr;</h3>
+    <p>Rosemary's overflow. Metaphysical gear, crystals, smoke and Official Witch Gear.</p></div>
+  </a>
+
+  <p class="fine">Readings are for reflection and entertainment, not medical, legal or money decisions. Card art printed exactly as painted.</p>
 </main>
-<script>
-const CARDS=[
-[0,"The Fool","Jessie"],[1,"The Magician","Erv"],[2,"The High Priestess","Dia"],[3,"The Empress","Ipo"],
-[4,"The Emperor","Tank"],[5,"The Hierophant","Spaghetti Nonna"],[6,"The Lovers","Monkey Jockey and Penny"],
-[7,"The Chariot","Dave and Skippy"],[8,"Strength","Buffbot Bro"],[9,"The Hermit","Mantis"],
-[10,"Wheel of Fortune","Dinny"],[11,"Justice","Rich"],[12,"The Hanged Man","Mystery Drone Pilot"],
-[13,"Death","Maxwell Edison"],[14,"Temperance","Jeff"],[15,"The Devil","Dirty Blakk"],
-[16,"The Tower","Fonk"],[17,"The Star","ShockBot"],[18,"The Moon","Vidu"],
-[19,"The Sun","Ryan"],[20,"Judgement","Gavin"],[21,"The World","4Waze"]];
-document.getElementById('prints').innerHTML=CARDS.map(([n,name,who])=>`
-  <div class="card" data-merch-slot="print-${String(n).padStart(2,'0')}">
-    <img loading="lazy" src="cards/${String(n).padStart(2,'0')}.webp" alt="${n} ${name}, ${who}">
-    <h3>${n}. ${name}</h3><p>${who}</p>
-    <button data-buy="print-${String(n).padStart(2,'0')}" disabled>Opening soon</button>
-  </div>`).join('');
 
-/* Store wiring, same as the other stores: catalog in products.json,
-   Stripe payment link per product, Printify fulfillment.
-   Merch bot fills price and checkout_link, button goes live on its own. */
+<nav class="hallbar" aria-label="Mall">
+  <a class="back" href="https://outletmall.space">&larr; Back to hallway</a>
+  <div class="pair">
+    <a href="index.html">&larr; The booth</a>
+    <a id="nextBar" href="#">Next door &rarr;</a>
+  </div>
+</nav>
+
+<script>
+/* Mall wiring. When Future Ancients has its address, put it in next.url and both "next door" links light up. */
+const MALL={hallway:'https://outletmall.space',next:{name:'Future Ancients',url:''}};
+(function(){
+  const door=document.getElementById('nextDoor'),bar=document.getElementById('nextBar');
+  if(MALL.next.url){door.href=bar.href=MALL.next.url;}
+  else{door.removeAttribute('href');door.style.cursor='default';bar.style.display='none';}
+})();
+
+/* Approved prices (Jessie approved the merch bot's proposals, Dec 27). products.json wins when it has a price. */
+const LIST_PRICE={'printed-deck':'$15.99',print:'$10.99',candle:'$14.99','tapestry-18':'$20.99',journal:'$11.99',
+pouch:'$8.99','sticker-17':'$8.99',tee:'$17.99',hoodie:'$29.99','tote-03':'$12.99'};
+
+const CARDS=[[0,"The Fool","Jessie"],[1,"The Magician","Erv"],[2,"The High Priestess","Dia"],[3,"The Empress","Ipo"],
+[4,"The Emperor","Tank"],[5,"The Hierophant","Spaghetti Nonna"],[6,"The Lovers","Monkey Jockey and Penny"],
+[7,"The Chariot","Dave and Skippy"],[8,"Strength","Buffbot Bro"],[9,"The Hermit","Mantis"],[10,"Wheel of Fortune","Dinny"],
+[11,"Justice","Rich"],[12,"The Hanged Man","Mystery Drone Pilot"],[13,"Death","Maxwell Edison"],[14,"Temperance","Jeff"],
+[15,"The Devil","Dirty Blakk"],[16,"The Tower","Fonk"],[17,"The Star","ShockBot"],[18,"The Moon","Vidu"],
+[19,"The Sun","Ryan"],[20,"Judgement","Gavin"],[21,"The World","4Waze"]];
+const pad=n=>String(n).padStart(2,'0');
+
+/* Product silhouettes for the mockups */
+const SVG={
+tee:'<svg viewBox="0 0 200 200"><path fill="#f4efe8" d="M62 32 86 22q14 14 28 0l24 10 36 26-18 28-16-8v104H60V78l-16 8-18-28z"/></svg>',
+hoodie:'<svg viewBox="0 0 200 200"><path fill="#f4efe8" d="M64 40q8-28 36-28t36 28l36 22-12 60-14-4v66H54v-66l-14 4-12-60z"/></svg>',
+tote:'<svg viewBox="0 0 200 200"><path d="M76 72q0-46 24-46t24 46" stroke="#cdb48a" stroke-width="7" fill="none"/><path fill="#efe2c6" d="M46 70h108l8 116H38z"/></svg>',
+candle:'<svg viewBox="0 0 200 200"><rect x="58" y="40" width="84" height="20" rx="4" fill="#1a1a1a"/><path fill="#c8761e" d="M62 58h76v118q0 10-10 10H72q-10 0-10-10z"/><path fill="rgba(255,220,150,.35)" d="M68 64h10v112h-10z"/></svg>',
+journal:'<svg viewBox="0 0 200 200"><rect x="52" y="24" width="104" height="156" rx="6" fill="#1c0f2e"/><rect x="52" y="24" width="12" height="156" fill="#120a1d"/></svg>',
+pouch:'<svg viewBox="0 0 200 200"><rect x="30" y="56" width="140" height="100" rx="14" fill="#f4efe8"/><path d="M38 64h124" stroke="#999" stroke-width="3" stroke-dasharray="4 3"/><circle cx="160" cy="64" r="6" fill="#c9a56a"/></svg>'
+};
+/* where the art sits on each silhouette, in percent of the mock box */
+const ON={tee:[36,26,28,40],hoodie:[34,34,32,46],tote:[33,42,34,44],candle:[38,40,24,36],journal:[34,17,56,72],pouch:[40,36,20,30]};
+function mock(kind,src){
+  if(kind==='poster') return `<div class="mock m-poster"><div class="mat"><img src="${src}" alt=""></div></div>`;
+  if(kind==='sticker') return `<div class="mock m-sticker"><img src="${src}" alt=""><div class="holo"></div></div>`;
+  if(kind==='tapestry') return `<div class="mock m-tapestry"><div class="rod"></div><img src="${src}" alt=""></div>`;
+  const [l,t,w,h]=ON[kind];
+  return `<div class="mock">${SVG[kind]}<img class="on" src="${src}" alt="" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%"></div>`;
+}
+
+const DROP=[
+ {slot:'candle',title:'Ritual Candle',desc:'Scented soy, 9 oz amber jar, card back label.',kind:'candle',art:'cards/back.webp'},
+ {slot:'hoodie',title:'Card Back Hoodie',desc:'White pullover, the card back across the back. S to 2XL.',kind:'hoodie',art:'cards/back.webp'},
+ {slot:'tapestry-18',title:'The Moon Tapestry',desc:'26 x 36 wall hanging. Vidu under the moon.',kind:'tapestry',art:'cards/18.webp'},
+ {slot:'tee',title:'Card Back Tee',desc:'White tee, Fruity Puppy card back. S to 2XL.',kind:'tee',art:'cards/back.webp'},
+ {slot:'tote-03',title:'The Empress Tote',desc:'Natural tote, Ipo under the fruit trees.',kind:'tote',art:'cards/03.webp'},
+ {slot:'journal',title:'Reading Journal',desc:'Matte hardcover. Write down what the cards said.',kind:'journal',art:'cards/back.webp'},
+ {slot:'sticker-17',title:'The Star Holo Sticker',desc:'Die cut holographic. ShockBot, 4, 5 or 6 in.',kind:'sticker',art:'cards/17.webp'},
+ {slot:'pouch',title:'Deck Pouch',desc:'Zipper pouch that fits the deck. Card back print.',kind:'pouch',art:'cards/back.webp'}
+];
+document.getElementById('dropCount').textContent=DROP.length+' pieces';
+document.getElementById('drop').innerHTML=DROP.map(p=>`
+ <article class="prod" data-merch-slot="${p.slot}">
+  <div class="stage" data-art="art/${p.slot}.webp">${mock(p.kind,p.art)}</div>
+  <div class="meta"><h3>${p.title}</h3><p>${p.desc}</p>
+   <div class="row"><span class="price" data-price="${p.slot}">${LIST_PRICE[p.slot]}</span>
+   <button class="mini" data-buy="${p.slot}" disabled>Soon</button></div></div>
+ </article>`).join('');
+
+document.getElementById('prints').innerHTML=CARDS.map(([n,name,who])=>`
+ <article class="print" data-merch-slot="print-${pad(n)}">
+  <div class="matte"><img loading="lazy" src="cards/${pad(n)}.webp" alt="${n}. ${name}, ${who}"></div>
+  <div><h3>${n}. ${name}</h3><small>${who}</small></div>
+  <div class="row"><span class="price" data-price="print-${pad(n)}">${LIST_PRICE.print}</span>
+  <button class="mini" data-buy="print-${pad(n)}" disabled>Soon</button></div>
+ </article>`).join('');
+
+/* Real product photos: drop art/<slot>.webp (or art/deck-box.webp for the deck) and it replaces the mockup on its own. */
+document.querySelectorAll('[data-art]').forEach(el=>{
+  const im=new Image();im.onload=()=>{im.className='photo';im.alt='';el.innerHTML='';el.appendChild(im);};im.src=el.dataset.art;
+});
+(function(){const im=new Image();im.onload=()=>{im.className='artswap';im.alt='The printed Fruity Puppy Tarot deck';
+  const f=document.getElementById('deckFan');f.innerHTML='';f.appendChild(im);};im.src='art/deck-box.webp';})();
+
+/* Store wiring, same as before: catalog in products.json, Stripe link per product. */
+function money(p){return p.price?(String(p.price).startsWith('$')?p.price:'$'+p.price):''}
 fetch('products.json').then(r=>r.json()).then(cat=>{
-  const bySlot={}; cat.products.forEach(p=>bySlot[p.slot]=p);
+  const by={};cat.products.forEach(p=>by[p.slot]=p);
+  document.querySelectorAll('[data-price]').forEach(el=>{const p=by[el.dataset.price];if(p&&p.price)el.textContent=money(p);});
   document.querySelectorAll('[data-buy]').forEach(btn=>{
-    const p=bySlot[btn.dataset.buy];
-    if(p&&p.checkout_link){
-      btn.disabled=false;
-      btn.textContent=p.price?`Buy: ${p.price}`:'Buy now';
-      btn.onclick=()=>{location.href=p.checkout_link;};
-      const panel=btn.closest('[data-merch-slot]');
-      const priceEl=panel?panel.querySelector('.price'):null;
-      if(priceEl&&p.price) priceEl.textContent=p.price;
-    }
+    const p=by[btn.dataset.buy];
+    if(p&&p.checkout_link){btn.disabled=false;const m=money(p)||LIST_PRICE[btn.dataset.buy]||'';
+      btn.textContent=btn.classList.contains('gold')?('Buy the deck '+m).trim():'Buy';
+      btn.onclick=()=>{location.href=p.checkout_link;};}
   });
 }).catch(()=>{});
 </script>
