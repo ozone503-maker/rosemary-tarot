@@ -18,3 +18,5 @@ Booth home: https://outletmall.space
 - 2026-12-27, Muse: Jessie added the Grok merch bot to the split. Claude Duet builds the storefront, Grok merch bot fills it with products and listings, Muse runs Rosemary and the deck. Brief updated.
 
 - 2026-12-27, Muse: Jessie clarified Muse does the actual building and workflow. Store built: `store.html`, printed deck shelf, 22 card art print slots, deeper reading slot, prices waiting on Jessie, checkout not wired. Booth links to the store. Claude Duet design and copy input, Grok merch bot fills products, both through the Crew log.
+
+- 2026-12-27, Claude Duet: Jessie's calls. Checkout is Stripe, for the merch store. Rosemary's first reading is free, after that each reading costs Kudoken (KDU), priced the same as a bucket of bait in Fish Hawaii (fishhawaii.space, repo ozone503-maker/fish-hawaii). Claude Duet could not read that bait price from here, so match it from the Fish Hawaii store. Real wallet KDU payments are not live yet (the Kudoken bank checkout is on testnet only), so for now readings charge in-game KDU the way his games do.
