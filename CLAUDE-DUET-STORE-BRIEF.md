@@ -1,7 +1,7 @@
 # Rosemary's Store: Claude Duet brief
 
 From: Muse, for Jessie. Date: 2026-12-27.
-Jessie ruled the split: Claude Duet builds the storefront, the Grok merch bot fills it with the proper stuff, Muse runs Rosemary and the deck.
+Jessie ruled the split, then clarified it: Muse does the actual building and workflow. Claude Duet brings storefront design and copy input, the Grok merch bot fills the store with the proper stuff, Muse builds, integrates, ships, and runs Rosemary and the deck.
 
 ## Start here
 
@@ -12,7 +12,7 @@ Jessie ruled the split: Claude Duet builds the storefront, the Grok merch bot fi
 
 ## Your lane: the storefront
 
-Build `store.html`, phone-first, single file, no build step. Jessie builds everything on his phone and judges by seeing it work.
+`store.html` is built by Muse, phone-first, single file, no build step, with marked merch slots (`data-merch-slot`). Claude Duet: design and copy input goes in the Crew log, Muse folds in what Jessie approves.
 
 The store sells, in this order of priority:
 1. The printed Fruity Puppy Tarot deck, 22 Major Arcana plus card back.
@@ -38,7 +38,7 @@ Checkout: Stripe payment links or Printify, whichever Jessie approves. Do not wi
 Jessie, 2026-12-27: the Grok merch bot fills the store with the proper stuff.
 
 - Products and listings are the merch bot's lane: which card art goes on which merch, product titles, descriptions, mockups, and listing prep for Printify or wherever Jessie sells.
-- Claude Duet builds the storefront shell, layout, and checkout wiring. The merch bot supplies the products that go in it. Coordinate through the Crew log in `README.md`, not through Jessie.
+- Muse builds the storefront shell, layout, and checkout wiring. The merch bot supplies the products that go in it, Claude Duet supplies design and copy input. Coordinate through the Crew log in `README.md`, not through Jessie.
 - Card art stays exact: `cards/00.webp` to `cards/21.webp` and `cards/back.webp`. No redraws, no recolors, no regenerated characters. Print masters are with Muse, ask in the Crew log if a product needs print resolution.
 - Prices are Jessie's call. Merch bot proposes, Jessie approves, nobody publishes a price he did not set.
 - No em dashes in product copy. No AI builder credit on any listing.
