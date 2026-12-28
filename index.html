@@ -67,6 +67,30 @@ dialog p{line-height:1.55;font-size:17px}
 dialog button{width:100%}
 .shuffle{animation:wiggle .5s ease-in-out 3}
 @keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-2.4deg) translateY(-6px)}75%{transform:rotate(2.4deg) translateY(4px)}}
+
+.toggle{display:flex;gap:10px;margin-top:14px}
+.toggle button{flex:1;padding:13px 8px;font-size:17px;background:transparent;color:var(--cream)}
+.toggle button.on{background:var(--gold);color:var(--ink)}
+#deckZone{text-align:center;margin-top:22px}
+#deckStack{position:relative;width:190px;height:326px;margin:0 auto;touch-action:none;cursor:grab}
+#deckStack:active{cursor:grabbing}
+#deckStack img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:16px;
+border:3px solid var(--gold);box-shadow:0 14px 36px rgba(0,0,0,.55);transition:transform .45s ease}
+#deckStack img:nth-child(1){transform:rotate(-4deg) translate(-7px,3px)}
+#deckStack img:nth-child(2){transform:rotate(3deg) translate(7px,-2px)}
+#deckStack img:nth-child(3){transform:rotate(0)}
+#deckStack.shuffling img:nth-child(1){transform:rotate(-16deg) translate(-72px,-14px)}
+#deckStack.shuffling img:nth-child(2){transform:rotate(15deg) translate(72px,-10px)}
+#deckStack.shuffling img:nth-child(3){transform:rotate(-3deg) translateY(-26px)}
+#pickMsg{font-size:18px;margin:16px 0 0;color:var(--pink)}
+#fan{display:none;grid-template-columns:repeat(6,1fr);gap:9px;max-width:760px;margin:20px auto 0}
+#fan button{padding:0;border:none;background:none;flex:none}
+#fan img{width:100%;display:block;border-radius:9px;border:2px solid rgba(232,184,96,.75);
+box-shadow:0 8px 20px rgba(0,0,0,.5);transition:transform .18s ease}
+#fan button:active img,#fan button:hover img{transform:translateY(-10px) rotate(-2deg)}
+#fan button.picked{opacity:.28;pointer-events:none}
+#fan button.picked img{border-color:var(--pink)}
+@media(max-width:560px){#fan{grid-template-columns:repeat(5,1fr)}}
 </style>
 </head>
 <body>
@@ -81,11 +105,22 @@ dialog button{width:100%}
   <section class="panel" aria-label="Get a reading">
     <label for="q">What is on your mind? (optional)</label>
     <input id="q" type="text" maxlength="140" placeholder="Love, work, timing, or just pull and see">
-    <div class="btns">
-      <button class="primary" id="quick">Quick Pull: One Card</button>
-      <button class="secondary" id="three">Past, Present, Future</button>
+    <div class="toggle" role="group" aria-label="Choose your spread">
+      <button id="mode1" class="on">One Card</button>
+      <button id="mode3">Past, Present, Future</button>
     </div>
-    <p class="note">Rosemary shuffles and deals. Tap each card to turn it over. Readings are for reflection and entertainment, not medical, legal, or money decisions.</p>
+    <div id="deckZone">
+      <div id="deckStack" aria-label="The deck. Drag it side to side to shuffle, or tap shuffle below.">
+        <img src="cards/back.webp" alt=""><img src="cards/back.webp" alt=""><img src="cards/back.webp" alt="Fruity Puppy Tarot deck, face down">
+      </div>
+      <p id="pickMsg">Touch the deck, honey. Drag it side to side to shuffle.</p>
+    </div>
+    <div class="btns">
+      <button class="primary" id="shuffleBtn">Shuffle and Pick My Own</button>
+      <button class="secondary" id="dealBtn">Rosemary, Deal for Me</button>
+    </div>
+    <div id="fan" aria-label="Face down cards to pick from"></div>
+    <p class="note">Your hands, your cards. Shuffle, then touch the ones that call to you and tap each to turn it over. Readings are for reflection and entertainment, not medical, legal, or money decisions.</p>
   </section>
 
   <main id="table" aria-live="polite"></main>
@@ -172,8 +207,91 @@ function closeReading(){
   };
 }
 
-document.getElementById('quick').onclick=()=>deal(1);
-document.getElementById('three').onclick=()=>deal(3);
+let mode=1, fanDeck=[], picked=[];
+const mode1=document.getElementById('mode1'), mode3=document.getElementById('mode3');
+function setMode(n){mode=n;mode1.classList.toggle('on',n===1);mode3.classList.toggle('on',n===3);
+  document.getElementById('pickMsg').textContent = n===1
+    ? 'One card, honey. Shuffle, then touch the one that calls.'
+    : 'Three cards: past, present, future. Shuffle, then touch your three.';}
+mode1.onclick=()=>setMode(1); mode3.onclick=()=>setMode(3);
+document.getElementById('dealBtn').onclick=()=>deal(mode);
+
+function renderPicked(){
+  const positions = mode===1 ? ['The heart of it'] : ['Past','Present','Future'];
+  current = picked;
+  const table=document.getElementById('table');
+  table.innerHTML='<div class="spread">'+picked.map((p,i)=>`
+    <div class="slot" id="slot${i}">
+      <p class="pos">${positions[i]}</p>
+      <div class="flip" role="button" tabindex="0" aria-label="Turn over the ${positions[i]} card" onclick="reveal(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();reveal(${i});}">
+        <div class="inner">
+          <div class="face back"><img src="cards/back.webp" alt="Fruity Puppy Tarot card back"></div>
+          <div class="face front"><img class="${p.reversed?'rev':''}" src="${imgFor(p.card)}" alt="${p.card.number} ${p.card.name}, ${p.card.character}${p.reversed?', reversed':''}"></div>
+        </div>
+      </div>
+      <p class="tap">Tap to turn it over</p>
+      <div class="reading">
+        <h3>${p.card.number}. ${p.card.name}${p.reversed?' (reversed)':''}</h3>
+        <p class="kw">${p.card.character} &middot; ${p.card.keywords.join(' &middot; ')}</p>
+        <p>${p.reversed?p.card.reversed:p.card.upright}</p>
+        <p class="rosemary">Rosemary says: &ldquo;${p.reversed?p.card.rosemary_reversed:p.card.rosemary_upright}&rdquo;</p>
+      </div>
+    </div>`).join('')+'</div>';
+}
+
+function shuffleAndFan(){
+  const stack=document.getElementById('deckStack');
+  const fan=document.getElementById('fan');
+  const msg=document.getElementById('pickMsg');
+  picked=[]; current=[];
+  document.getElementById('table').innerHTML='';
+  const closing=document.getElementById('closing'); closing.style.display='none'; closing.innerHTML='';
+  fan.style.display='none'; fan.innerHTML='';
+  let n=0;
+  msg.textContent='That is it. Shuffle like you mean it.';
+  const iv=setInterval(()=>{
+    stack.classList.toggle('shuffling');
+    if(++n>=6){
+      clearInterval(iv); stack.classList.remove('shuffling');
+      fanDeck=shuffle(DECK.cards).map(card=>({card,reversed:Math.random()<0.28}));
+      fan.innerHTML=fanDeck.map((p,i)=>
+        `<button aria-label="Face down card ${i+1}" onclick="pickCard(${i},this)"><img src="cards/back.webp" alt=""></button>`).join('');
+      fan.style.display='grid';
+      msg.textContent = mode===1 ? 'Now touch one. The one your eye keeps landing on.'
+                                 : 'Now touch three, in the order they call to you.';
+      fan.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+  },260);
+}
+document.getElementById('shuffleBtn').onclick=shuffleAndFan;
+
+function pickCard(i,btn){
+  if(picked.length>=mode) return;
+  btn.classList.add('picked');
+  picked.push(fanDeck[i]);
+  renderPicked();
+  const left=mode-picked.length;
+  document.getElementById('pickMsg').textContent = left>0
+    ? `Good. ${left} more, honey.`
+    : 'Those are yours. Tap each one to turn it over.';
+  if(left===0) document.getElementById('table').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* drag the deck side to side to shuffle */
+(function(){
+  const stack=document.getElementById('deckStack');
+  let startX=null, done=false;
+  stack.addEventListener('pointerdown',e=>{startX=e.clientX;done=false;stack.setPointerCapture(e.pointerId);});
+  stack.addEventListener('pointermove',e=>{
+    if(startX===null||done) return;
+    const dx=e.clientX-startX;
+    stack.style.transform=`translateX(${Math.max(-46,Math.min(46,dx))}px) rotate(${dx/14}deg)`;
+    if(Math.abs(dx)>64){done=true;stack.style.transform='';shuffleAndFan();}
+  });
+  const end=()=>{startX=null;stack.style.transform='';};
+  stack.addEventListener('pointerup',end);
+  stack.addEventListener('pointercancel',end);
+})();
 
 const gal=document.getElementById('gallery');
 gal.innerHTML=DECK.cards.map(c=>`
