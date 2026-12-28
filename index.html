@@ -209,25 +209,36 @@ function closeReading(){
 }
 
 
-/* Jessie's call, 2026-12-27: first reading free, after that KDU in-game,
-   priced like a bucket of bait in Fish Hawaii. That bait price does not
-   exist in the Fish Hawaii catalog yet, so READING_KDU waits on Jessie's
-   number. Set it and the gate below goes live. */
-const READING_KDU = null;
+/* Jessie's calls, 2026-12-27: first reading free, after that 25 KDU a
+   reading, priced like a bucket of bait in Fish Hawaii. In-game KDU for
+   now, real wallet is testnet only. Welcome purse 100 KDU so a visitor
+   can actually sit down, plus 25 KDU for coming back on a new day. */
+const READING_KDU = 25;
+const WELCOME_KDU = 100;
+function kduPurse(){
+  let bal = localStorage.getItem('rosemary-kdu');
+  if(bal===null){ bal = WELCOME_KDU; localStorage.setItem('rosemary-kdu', String(bal)); }
+  bal = parseInt(bal,10);
+  const today = new Date().toDateString();
+  if(localStorage.getItem('rosemary-kdu-day') !== today){
+    if(localStorage.getItem('rosemary-kdu-day')){ bal += READING_KDU; localStorage.setItem('rosemary-kdu', String(bal)); }
+    localStorage.setItem('rosemary-kdu-day', today);
+  }
+  return bal;
+}
 function readingGate(){
   const done = localStorage.getItem('rosemary-readings-done');
   if(!done){
     localStorage.setItem('rosemary-readings-done','1');
+    kduPurse();
     return {ok:true, note:'First one is on Rosemary, honey.'};
   }
-  if(READING_KDU===null) return {ok:true, note:'Rosemary is waving the Kudoken for now, honey. Sit.'};
-  let bal = parseInt(localStorage.getItem('rosemary-kdu')||'0',10);
-  if(bal < READING_KDU) return {ok:false, note:`That will be ${READING_KDU} Kudoken, honey. Your purse holds ${bal}.`};
+  let bal = kduPurse();
+  if(bal < READING_KDU) return {ok:false, note:`That will be ${READING_KDU} Kudoken, honey. Your purse holds ${bal}. Come back tomorrow, Rosemary tops you up.`};
   bal -= READING_KDU;
   localStorage.setItem('rosemary-kdu', String(bal));
   return {ok:true, note:`${READING_KDU} Kudoken, thank you kindly. ${bal} left in your purse.`};
 }
-
 let mode=1, fanDeck=[], picked=[];
 const mode1=document.getElementById('mode1'), mode3=document.getElementById('mode3');
 function setMode(n){mode=n;mode1.classList.toggle('on',n===1);mode3.classList.toggle('on',n===3);
