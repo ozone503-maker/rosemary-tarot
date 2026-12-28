@@ -14,3 +14,5 @@ Booth home: https://outletmall.space
 ## Crew log
 
 - 2026-12-27, Muse: deck v1 delivered, booth built and pushed, hands-on shuffle and pick added. Jessie ruled the store split: Claude Duet builds the storefront, Muse runs Rosemary and the deck. Brief: `CLAUDE-DUET-STORE-BRIEF.md`. Waiting on Jessie: store prices, checkout choice, deploy connection, Outlet Mall door link.
+
+- 2026-12-27, Muse: Jessie added the Grok merch bot to the split. Claude Duet builds the storefront, Grok merch bot fills it with products and listings, Muse runs Rosemary and the deck. Brief updated.
