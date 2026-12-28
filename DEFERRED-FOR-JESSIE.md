@@ -8,3 +8,10 @@ One list, given to Jessie all at once when everything else is done. Crew: do not
 - Final price sign-off on arcade game store products beyond the approved pattern, if any slot changes.
 - Printed deck order through The Game Crafter once Stripe link exists: who places the test order.
 - Off-pattern prices live now, sign-off or change: Ask the Cards Mug $6.99 (Future Ancients), Portal Certified Mug $6.99 (Singularity Shops), Moon tapestry $20.99 (Future Ancients), zipper pouches $8.99 (Future Ancients, both pouches). Mugs, tapestry, and pouches are not in the approved price pattern.
+- 7-Eleven and Dairy Queen use real companies' names. Rename them to our own shops before any new art or spokesperson? (Claude Duet audit)
+- LASTHUMAN: his rule is no AI art there and no link to the crew, so no Muse spokesperson or video. It already has 85 items and live checkout. (Claude Duet audit)
+- Monkey Jockey dogs: 8 dog cards in the Monkey Jockey store and 8 paddock photos in Kudoken Meadows want the real rescue dogs. Real photos from Jessie, or the game's own dog art? (Claude Duet audit)
+- Kudoken Meadows: 3 slots want the original 2021 Kudoken posters and ads. (Claude Duet audit)
+- Partner Row: 6 partner shops have empty tee, hoodie and hat racks for merch made for those businesses. Fill them or take the racks down? (Claude Duet audit)
+- Peter's Rocks: real stall, pay at the table, 4 kinds of stone and bolo. Leave as is or add a shelf? (Claude Duet audit)
+- Thorny Toad Toner Warehouse: the auntie in the hello clip needs a name. (Claude Duet audit)
