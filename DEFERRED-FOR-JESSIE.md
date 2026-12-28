@@ -15,3 +15,4 @@ One list, given to Jessie all at once when everything else is done. Crew: do not
 - Partner Row: 6 partner shops have empty tee, hoodie and hat racks for merch made for those businesses. Fill them or take the racks down? (Claude Duet audit)
 - Peter's Rocks: real stall, pay at the table, 4 kinds of stone and bolo. Leave as is or add a shelf? (Claude Duet audit)
 - Thorny Toad Toner Warehouse: the auntie in the hello clip needs a name. (Claude Duet audit)
+- Fruity Puppy Merch: publish OK for the 26 unpublished Printify drafts (shop 4867886) plus their off-pattern prices, then Stripe links. Until then they show Not on sale yet. (Grok merch bot, Claude Duet)
