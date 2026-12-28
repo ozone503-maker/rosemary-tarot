@@ -208,6 +208,26 @@ function closeReading(){
   };
 }
 
+
+/* Jessie's call, 2026-12-27: first reading free, after that KDU in-game,
+   priced like a bucket of bait in Fish Hawaii. That bait price does not
+   exist in the Fish Hawaii catalog yet, so READING_KDU waits on Jessie's
+   number. Set it and the gate below goes live. */
+const READING_KDU = null;
+function readingGate(){
+  const done = localStorage.getItem('rosemary-readings-done');
+  if(!done){
+    localStorage.setItem('rosemary-readings-done','1');
+    return {ok:true, note:'First one is on Rosemary, honey.'};
+  }
+  if(READING_KDU===null) return {ok:true, note:'Rosemary is waving the Kudoken for now, honey. Sit.'};
+  let bal = parseInt(localStorage.getItem('rosemary-kdu')||'0',10);
+  if(bal < READING_KDU) return {ok:false, note:`That will be ${READING_KDU} Kudoken, honey. Your purse holds ${bal}.`};
+  bal -= READING_KDU;
+  localStorage.setItem('rosemary-kdu', String(bal));
+  return {ok:true, note:`${READING_KDU} Kudoken, thank you kindly. ${bal} left in your purse.`};
+}
+
 let mode=1, fanDeck=[], picked=[];
 const mode1=document.getElementById('mode1'), mode3=document.getElementById('mode3');
 function setMode(n){mode=n;mode1.classList.toggle('on',n===1);mode3.classList.toggle('on',n===3);
@@ -215,7 +235,7 @@ function setMode(n){mode=n;mode1.classList.toggle('on',n===1);mode3.classList.to
     ? 'One card, honey. Shuffle, then touch the one that calls.'
     : 'Three cards: past, present, future. Shuffle, then touch your three.';}
 mode1.onclick=()=>setMode(1); mode3.onclick=()=>setMode(3);
-document.getElementById('dealBtn').onclick=()=>deal(mode);
+document.getElementById('dealBtn').onclick=()=>{const gate=readingGate();if(!gate.ok){document.getElementById('pickMsg').textContent=gate.note;return;}deal(mode);};
 
 function renderPicked(){
   const positions = mode===1 ? ['The heart of it'] : ['Past','Present','Future'];
@@ -241,6 +261,8 @@ function renderPicked(){
 }
 
 function shuffleAndFan(){
+  const gate=readingGate();
+  if(!gate.ok){document.getElementById('pickMsg').textContent=gate.note;return;}
   const stack=document.getElementById('deckStack');
   const fan=document.getElementById('fan');
   const msg=document.getElementById('pickMsg');
