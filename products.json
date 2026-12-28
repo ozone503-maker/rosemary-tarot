@@ -1,17 +1,17 @@
 {
-  "note": "Rosemary's Store catalog. Grok merch bot fills price and checkout_link per product. Prices are Jessie's call, approved before a link goes live. Checkout is Stripe payment links, fulfillment Printify, same as the other stores. A product with an empty checkout_link shows Opening soon.",
+  "note": "Rosemary's Store catalog. Prices approved by Jessie 2026-12-27 night as proposed by the Grok merch bot. Merch bot fills checkout_link per product: Stripe payment links, fulfillment Printify, printed deck through The Game Crafter. A product with an empty checkout_link shows Opening soon with its price.",
   "products": [
     {
       "slot": "printed-deck",
       "title": "The Printed Deck",
-      "price": "",
+      "price": "$15.99",
       "checkout_link": "",
-      "fulfillment": "printify"
+      "fulfillment": "the-game-crafter"
     },
     {
       "slot": "paid-reading",
       "title": "A Deeper Reading",
-      "price": "",
+      "price": "25 Kudoken",
       "checkout_link": "",
       "fulfillment": "rosemary"
     },
@@ -19,7 +19,7 @@
       "slot": "print-00",
       "title": "0. The Fool print",
       "character": "Jessie",
-      "price": "",
+      "price": "$10.99",
       "checkout_link": "",
       "fulfillment": "printify"
     },
@@ -27,7 +27,7 @@
       "slot": "print-01",
       "title": "1. The Magician print",
       "character": "Erv",
-      "price": "",
+      "price": "$10.99",
       "checkout_link": "",
       "fulfillment": "printify"
     },
@@ -35,7 +35,7 @@
       "slot": "print-02",
       "title": "2. The High Priestess print",
       "character": "Dia",
-      "price": "",
+      "price": "$10.99",
       "checkout_link": "",
       "fulfillment": "printify"
     },
@@ -43,7 +43,7 @@
       "slot": "print-03",
       "title": "3. The Empress print",
       "character": "Ipo",
-      "price": "",
+      "price": "$10.99",
       "checkout_link": "",
       "fulfillment": "printify"
     },
@@ -51,7 +51,7 @@
       "slot": "print-04",
       "title": "4. The Emperor print",
       "character": "Tank",
-      "price": "",
+      "price": "$10.99",
       "checkout_link": "",
       "fulfillment": "printify"
     },
@@ -59,7 +59,7 @@
       "slot": "print-05",
       "title": "5. The Hierophant print",
       "character": "Spaghetti Nonna",
-      "price": "",
+      "price": "$10.99",
       "checkout_link": "",
       "fulfillment": "printify"
     },
@@ -67,7 +67,7 @@
       "slot": "print-06",
       "title": "6. The Lovers print",
       "character": "Monkey Jockey and Penny",
-      "price": "",
+      "price": "$10.99",
       "checkout_link": "",
       "fulfillment": "printify"
     },
@@ -75,7 +75,7 @@
       "slot": "print-07",
       "title": "7. The Chariot print",
       "character": "Dave and Skippy",
-      "price": "",
+      "price": "$10.99",
       "checkout_link": "",
       "fulfillment": "printify"
     },
@@ -83,7 +83,7 @@
       "slot": "print-08",
       "title": "8. Strength print",
       "character": "Buffbot Bro",
-      "price": "",
+      "price": "$10.99",
       "checkout_link": "",
       "fulfillment": "printify"
     },
@@ -91,7 +91,7 @@
       "slot": "print-09",
       "title": "9. The Hermit print",
       "character": "Mantis",
-      "price": "",
+      "price": "$10.99",
       "checkout_link": "",
       "fulfillment": "printify"
     },
@@ -99,7 +99,7 @@
       "slot": "print-10",
       "title": "10. Wheel of Fortune print",
       "character": "Dinny",
-      "price": "",
+      "price": "$10.99",
       "checkout_link": "",
       "fulfillment": "printify"
     },
@@ -107,7 +107,7 @@
       "slot": "print-11",
       "title": "11. Justice print",
       "character": "Rich",
-      "price": "",
+      "price": "$10.99",
       "checkout_link": "",
       "fulfillment": "printify"
     },
@@ -115,7 +115,7 @@
       "slot": "print-12",
       "title": "12. The Hanged Man print",
       "character": "Mystery Drone Pilot",
-      "price": "",
+      "price": "$10.99",
       "checkout_link": "",
       "fulfillment": "printify"
     },
@@ -123,7 +123,7 @@
       "slot": "print-13",
       "title": "13. Death print",
       "character": "Maxwell Edison",
-      "price": "",
+      "price": "$10.99",
       "checkout_link": "",
       "fulfillment": "printify"
     },
@@ -131,7 +131,7 @@
       "slot": "print-14",
       "title": "14. Temperance print",
       "character": "Jeff",
-      "price": "",
+      "price": "$10.99",
       "checkout_link": "",
       "fulfillment": "printify"
     },
@@ -139,7 +139,7 @@
       "slot": "print-15",
       "title": "15. The Devil print",
       "character": "Dirty Blakk",
-      "price": "",
+      "price": "$10.99",
       "checkout_link": "",
       "fulfillment": "printify"
     },
@@ -147,7 +147,7 @@
       "slot": "print-16",
       "title": "16. The Tower print",
       "character": "Fonk",
-      "price": "",
+      "price": "$10.99",
       "checkout_link": "",
       "fulfillment": "printify"
     },
@@ -155,7 +155,7 @@
       "slot": "print-17",
       "title": "17. The Star print",
       "character": "ShockBot",
-      "price": "",
+      "price": "$10.99",
       "checkout_link": "",
       "fulfillment": "printify"
     },
@@ -163,7 +163,7 @@
       "slot": "print-18",
       "title": "18. The Moon print",
       "character": "Vidu",
-      "price": "",
+      "price": "$10.99",
       "checkout_link": "",
       "fulfillment": "printify"
     },
@@ -171,7 +171,7 @@
       "slot": "print-19",
       "title": "19. The Sun print",
       "character": "Ryan",
-      "price": "",
+      "price": "$10.99",
       "checkout_link": "",
       "fulfillment": "printify"
     },
@@ -179,7 +179,7 @@
       "slot": "print-20",
       "title": "20. Judgement print",
       "character": "Gavin",
-      "price": "",
+      "price": "$10.99",
       "checkout_link": "",
       "fulfillment": "printify"
     },
@@ -187,7 +187,63 @@
       "slot": "print-21",
       "title": "21. The World print",
       "character": "4Waze",
-      "price": "",
+      "price": "$10.99",
+      "checkout_link": "",
+      "fulfillment": "printify"
+    },
+    {
+      "slot": "candle",
+      "title": "Scented Soy Candle, Card Back",
+      "price": "$14.99",
+      "checkout_link": "",
+      "fulfillment": "printify"
+    },
+    {
+      "slot": "tapestry-moon",
+      "title": "18. The Moon Wall Tapestry",
+      "price": "$20.99",
+      "checkout_link": "",
+      "fulfillment": "printify"
+    },
+    {
+      "slot": "journal",
+      "title": "Matte Hardcover Journal, Card Back",
+      "price": "$11.99",
+      "checkout_link": "",
+      "fulfillment": "printify"
+    },
+    {
+      "slot": "zipper-pouch",
+      "title": "Zipper Pouch, Card Back",
+      "price": "$8.99",
+      "checkout_link": "",
+      "fulfillment": "printify"
+    },
+    {
+      "slot": "sticker-star",
+      "title": "17. The Star Holographic Sticker",
+      "price": "$8.99",
+      "checkout_link": "",
+      "fulfillment": "printify"
+    },
+    {
+      "slot": "tee-card-back",
+      "title": "White Tee, Card Back",
+      "price": "$17.99",
+      "checkout_link": "",
+      "fulfillment": "printify"
+    },
+    {
+      "slot": "hoodie-card-back",
+      "title": "White Pullover Hoodie, Card Back",
+      "price": "$29.99",
+      "checkout_link": "",
+      "fulfillment": "printify"
+    },
+    {
+      "slot": "tote-empress",
+      "title": "3. The Empress Natural Tote",
+      "price": "$12.99",
       "checkout_link": "",
       "fulfillment": "printify"
     }

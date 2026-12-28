@@ -50,14 +50,19 @@ a{color:var(--teal)}
     <div class="panel" data-merch-slot="printed-deck">
       <h2>The Printed Deck</h2>
       <p>22 Major Arcana, tall portrait cards, matching purple, teal, pink and gold frame, Big Island jungle and volcano on every card. Jessie is The Fool, Ipo is The Empress, 4Waze is The World. Rosemary reads them in the booth, you shuffle them at home.</p>
-      <p class="price">Price coming from Jessie</p>
+      <p class="price">$15.99</p>
       <button class="primary" data-buy="printed-deck" disabled>Opening soon</button>
     </div>
   </section>
 
   <h2 class="section">Card Art Prints</h2>
-  <p class="section-sub">Pick your card. Posters, tees and stickers are being stocked by the merch crew.</p>
+  <p class="section-sub">Pick your card. 8 x 10 in matte posters, $10.99 each.</p>
   <div class="grid" id="prints"></div>
+
+
+  <h2 class="section">The Mystical Drop</h2>
+  <p class="section-sub">Card back gear and crew favorites, stocked by the merch crew.</p>
+  <div class="grid" id="mystical"></div>
 
   <h2 class="section">A Deeper Reading</h2>
   <div class="panel" data-merch-slot="paid-reading" style="margin-top:16px">
@@ -66,7 +71,7 @@ a{color:var(--teal)}
     <button class="primary" onclick="location.href='index.html'">Sit with Rosemary</button>
   </div>
 
-  <p class="note">Prices and checkout open when Jessie sets them. Readings are for reflection and entertainment, not medical, legal, or money decisions.<br>
+  <p class="note">Checkout opens as each Stripe link lands. Shipping is figured at checkout. Readings are for reflection and entertainment, not medical, legal, or money decisions.<br>
   <a href="index.html">Get your free reading in the booth</a> &middot; <a href="https://outletmall.space">outletmall.space</a></p>
 </main>
 <script>
@@ -81,8 +86,25 @@ const CARDS=[
 document.getElementById('prints').innerHTML=CARDS.map(([n,name,who])=>`
   <div class="card" data-merch-slot="print-${String(n).padStart(2,'0')}">
     <img loading="lazy" src="cards/${String(n).padStart(2,'0')}.webp" alt="${n} ${name}, ${who}">
-    <h3>${n}. ${name}</h3><p>${who}</p>
+    <h3>${n}. ${name}</h3><p>${who}</p><p class="price">$10.99</p>
     <button data-buy="print-${String(n).padStart(2,'0')}" disabled>Opening soon</button>
+  </div>`).join('');
+
+
+const MYSTICAL=[
+["candle","cards/back.webp","Scented Soy Candle","9oz amber jar, black lid, card back","$14.99"],
+["tapestry-moon","cards/18.webp","The Moon Tapestry","26 x 36 in wall tapestry","$20.99"],
+["journal","cards/back.webp","Hardcover Journal","Matte hardcover, card back","$11.99"],
+["zipper-pouch","cards/back.webp","Zipper Pouch","Card back","$8.99"],
+["sticker-star","cards/17.webp","The Star Sticker","Holographic die-cut, 4, 5 and 6 in","$8.99"],
+["tee-card-back","cards/back.webp","White Tee","Card back, S to 2XL","$17.99"],
+["hoodie-card-back","cards/back.webp","White Pullover Hoodie","Card back on the back, S to 2XL","$29.99"],
+["tote-empress","cards/03.webp","The Empress Tote","Natural tote","$12.99"]];
+document.getElementById('mystical').innerHTML=MYSTICAL.map(([slot,img,name,desc,price])=>`
+  <div class="card" data-merch-slot="${slot}">
+    <img loading="lazy" src="${img}" alt="${name}">
+    <h3>${name}</h3><p>${desc}</p><p class="price">${price}</p>
+    <button data-buy="${slot}" disabled>Opening soon</button>
   </div>`).join('');
 
 /* Store wiring, same as the other stores: catalog in products.json,
@@ -92,6 +114,11 @@ fetch('products.json').then(r=>r.json()).then(cat=>{
   const bySlot={}; cat.products.forEach(p=>bySlot[p.slot]=p);
   document.querySelectorAll('[data-buy]').forEach(btn=>{
     const p=bySlot[btn.dataset.buy];
+    if(p&&p.price){
+      const panel0=btn.closest('[data-merch-slot]');
+      const priceEl0=panel0?panel0.querySelector('.price'):null;
+      if(priceEl0) priceEl0.textContent=p.price;
+    }
     if(p&&p.checkout_link){
       btn.disabled=false;
       btn.textContent=p.price?`Buy: ${p.price}`:'Buy now';
