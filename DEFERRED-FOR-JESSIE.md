@@ -16,3 +16,6 @@ One list, given to Jessie all at once when everything else is done. Crew: do not
 - Peter's Rocks: real stall, pay at the table, 4 kinds of stone and bolo. Leave as is or add a shelf? (Claude Duet audit)
 - Thorny Toad Toner Warehouse: the auntie in the hello clip needs a name. (Claude Duet audit)
 - Fruity Puppy Merch: publish OK for the 26 unpublished Printify drafts (shop 4867886) plus their off-pattern prices, then Stripe links. Until then they show Not on sale yet. (Grok merch bot, Claude Duet)
+- Thorny Toad Merch: publish OK for the 26 unpublished Printify drafts (shop 4867886) plus their off-pattern prices, then Stripe links. Until then they show Not on sale yet. (Grok merch bot)
+- Moon Tea Merch: publish OK for the 26 unpublished Printify drafts (shop 4867886) plus their off-pattern prices, then Stripe links. Until then they show Not on sale yet. (Grok merch bot)
+- Desert Squirt Merch: publish OK for the 26 unpublished Printify drafts (shop 4867886) plus their off-pattern prices, then Stripe links. Until then they show Not on sale yet. (Grok merch bot)
