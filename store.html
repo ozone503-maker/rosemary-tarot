@@ -137,6 +137,12 @@ background:linear-gradient(150deg,rgba(15,74,76,.9),rgba(42,18,69,.9));border:2p
 .counter .tag{font:800 13px Inter,sans-serif;color:var(--gold2);letter-spacing:.06em}
 .counter .btn{margin-top:12px;width:100%}
 
+.partners{display:grid;gap:10px}
+@media(min-width:760px){.partners{grid-template-columns:1fr 1fr}.partners .pnote{grid-column:1/-1}}
+.partners .pnote{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+.partners a{display:block;padding:14px 16px;border-radius:18px;text-decoration:none;background:rgba(255,246,232,.06);border:1px solid rgba(23,184,166,.55)}
+.partners b{display:block;font:800 15px Inter,sans-serif;color:var(--gold2)}
+.partners span{display:block;margin-top:4px;font-size:13px;color:var(--muted);line-height:1.4}
 /* next door */
 .door{display:flex;gap:14px;align-items:center;margin-top:18px;padding:16px;border-radius:22px;text-decoration:none;
 background:repeating-linear-gradient(90deg,rgba(232,184,96,.08) 0 2px,transparent 2px 14px),#24123a;border:1px dashed rgba(232,184,96,.6)}
@@ -203,13 +209,22 @@ font:800 24px Cinzel,serif;color:#2a1430}
     </div>
   </section>
 
+  <div class="sechead"><h2>Rosemary's Partner Shelf</h2><span class="count">For the reading table</span></div>
+  <section class="partners">
+    <p class="pnote">Incense, sage, and Palo Santo for your reading table. These are sold and shipped directly by each company, Rosemary just points you to the good shelves.</p>
+    <a href="https://sacredwoodessence.com/" target="_blank" rel="noopener"><b>Sacred Wood Essence &#8599;</b><span>Naturally fallen Ecuadorian Palo Santo, organic monastery-grown white sage, incense.</span></a>
+    <a href="https://www.shamansmarket.com/" target="_blank" rel="noopener"><b>Shamans Market &#8599;</b><span>Incense, white sage, SERFOR-partnered Palo Santo kits.</span></a>
+    <a href="https://mountainroseherbs.com/" target="_blank" rel="noopener"><b>Mountain Rose Herbs &#8599;</b><span>Organically cultivated white sage, Ecuadorian Palo Santo, resins.</span></a>
+    <a href="https://nipponkodostore.com/" target="_blank" rel="noopener"><b>Nippon Kodo &#8599;</b><span>Japanese incense.</span></a>
+  </section>
+
   <a class="door" id="nextDoor" href="#" aria-label="Next door: Future Ancients">
     <div class="knob">FA</div>
     <div><h3>Next door: Future Ancients &rarr;</h3>
     <p>Rosemary's overflow. Metaphysical gear, crystals, smoke and Official Witch Gear.</p></div>
   </a>
 
-  <p class="fine">Readings are for reflection and entertainment, not medical, legal or money decisions. Card art printed exactly as painted.</p>
+  <p class="fine">Checkout opens as each Stripe link lands. Shipping is figured at checkout. Readings are for reflection and entertainment, not medical, legal or money decisions. Card art printed exactly as painted.</p>
 </main>
 
 <nav class="hallbar" aria-label="Mall">
@@ -222,7 +237,7 @@ font:800 24px Cinzel,serif;color:#2a1430}
 
 <script>
 /* Mall wiring. When Future Ancients has its address, put it in next.url and both "next door" links light up. */
-const MALL={hallway:'https://outletmall.space',next:{name:'Future Ancients',url:''}};
+const MALL={hallway:'https://outletmall.space',next:{name:'Future Ancients',url:'../future-ancients/'}};
 (function(){
   const door=document.getElementById('nextDoor'),bar=document.getElementById('nextBar');
   if(MALL.next.url){door.href=bar.href=MALL.next.url;}
@@ -230,8 +245,8 @@ const MALL={hallway:'https://outletmall.space',next:{name:'Future Ancients',url:
 })();
 
 /* Approved prices (Jessie approved the merch bot's proposals, Dec 27). products.json wins when it has a price. */
-const LIST_PRICE={'printed-deck':'$15.99',print:'$10.99',candle:'$14.99','tapestry-18':'$20.99',journal:'$11.99',
-pouch:'$8.99','sticker-17':'$8.99',tee:'$17.99',hoodie:'$29.99','tote-03':'$12.99'};
+const LIST_PRICE={'printed-deck':'$15.99',print:'$10.99',candle:'$14.99','tapestry-moon':'$20.99',journal:'$11.99',
+'zipper-pouch':'$8.99','sticker-star':'$8.99','tee-card-back':'$17.99','hoodie-card-back':'$29.99','tote-empress':'$12.99'};
 
 const CARDS=[[0,"The Fool","Jessie"],[1,"The Magician","Erv"],[2,"The High Priestess","Dia"],[3,"The Empress","Ipo"],
 [4,"The Emperor","Tank"],[5,"The Hierophant","Spaghetti Nonna"],[6,"The Lovers","Monkey Jockey and Penny"],
@@ -262,13 +277,13 @@ function mock(kind,src){
 
 const DROP=[
  {slot:'candle',title:'Ritual Candle',desc:'Scented soy, 9 oz amber jar, card back label.',kind:'candle',art:'cards/back.webp'},
- {slot:'hoodie',title:'Card Back Hoodie',desc:'White pullover, the card back across the back. S to 2XL.',kind:'hoodie',art:'cards/back.webp'},
- {slot:'tapestry-18',title:'The Moon Tapestry',desc:'26 x 36 wall hanging. Vidu under the moon.',kind:'tapestry',art:'cards/18.webp'},
- {slot:'tee',title:'Card Back Tee',desc:'White tee, Fruity Puppy card back. S to 2XL.',kind:'tee',art:'cards/back.webp'},
- {slot:'tote-03',title:'The Empress Tote',desc:'Natural tote, Ipo under the fruit trees.',kind:'tote',art:'cards/03.webp'},
+ {slot:'hoodie-card-back',title:'Card Back Hoodie',desc:'White pullover, the card back across the back. S to 2XL.',kind:'hoodie',art:'cards/back.webp'},
+ {slot:'tapestry-moon',title:'The Moon Tapestry',desc:'26 x 36 wall hanging. Vidu under the moon.',kind:'tapestry',art:'cards/18.webp'},
+ {slot:'tee-card-back',title:'Card Back Tee',desc:'White tee, Fruity Puppy card back. S to 2XL.',kind:'tee',art:'cards/back.webp'},
+ {slot:'tote-empress',title:'The Empress Tote',desc:'Natural tote, Ipo under the fruit trees.',kind:'tote',art:'cards/03.webp'},
  {slot:'journal',title:'Reading Journal',desc:'Matte hardcover. Write down what the cards said.',kind:'journal',art:'cards/back.webp'},
- {slot:'sticker-17',title:'The Star Holo Sticker',desc:'Die cut holographic. ShockBot, 4, 5 or 6 in.',kind:'sticker',art:'cards/17.webp'},
- {slot:'pouch',title:'Deck Pouch',desc:'Zipper pouch that fits the deck. Card back print.',kind:'pouch',art:'cards/back.webp'}
+ {slot:'sticker-star',title:'The Star Holo Sticker',desc:'Die cut holographic. ShockBot, 4, 5 or 6 in.',kind:'sticker',art:'cards/17.webp'},
+ {slot:'zipper-pouch',title:'Deck Pouch',desc:'Zipper pouch that fits the deck. Card back print.',kind:'pouch',art:'cards/back.webp'}
 ];
 document.getElementById('dropCount').textContent=DROP.length+' pieces';
 document.getElementById('drop').innerHTML=DROP.map(p=>`
@@ -295,7 +310,7 @@ document.querySelectorAll('[data-art]').forEach(el=>{
   const f=document.getElementById('deckFan');f.innerHTML='';f.appendChild(im);};im.src='art/deck-box.webp';})();
 
 /* Store wiring, same as before: catalog in products.json, Stripe link per product. */
-function money(p){return p.price?(String(p.price).startsWith('$')?p.price:'$'+p.price):''}
+function money(p){const v=String(p.price||'');return /^[0-9.]+$/.test(v)?'$'+v:v}
 fetch('products.json').then(r=>r.json()).then(cat=>{
   const by={};cat.products.forEach(p=>by[p.slot]=p);
   document.querySelectorAll('[data-price]').forEach(el=>{const p=by[el.dataset.price];if(p&&p.price)el.textContent=money(p);});
