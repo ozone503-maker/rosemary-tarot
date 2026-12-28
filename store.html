@@ -51,7 +51,7 @@ a{color:var(--teal)}
       <h2>The Printed Deck</h2>
       <p>22 Major Arcana, tall portrait cards, matching purple, teal, pink and gold frame, Big Island jungle and volcano on every card. Jessie is The Fool, Ipo is The Empress, 4Waze is The World. Rosemary reads them in the booth, you shuffle them at home.</p>
       <p class="price">Price coming from Jessie</p>
-      <button class="primary" disabled>Opening soon</button>
+      <button class="primary" data-buy="printed-deck" disabled>Opening soon</button>
     </div>
   </section>
 
@@ -63,7 +63,7 @@ a{color:var(--teal)}
   <div class="panel" data-merch-slot="paid-reading" style="margin-top:16px">
     <p>Rosemary already reads one card and past, present, future in the booth, free, any time. A longer sitting with her, your question worked all the way through, is coming to this shelf.</p>
     <p class="price">Price coming from Jessie</p>
-    <button class="primary" disabled>Coming soon</button>
+    <button class="primary" data-buy="paid-reading" disabled>Coming soon</button>
   </div>
 
   <p class="note">Prices and checkout open when Jessie sets them. Readings are for reflection and entertainment, not medical, legal, or money decisions.<br>
@@ -82,8 +82,26 @@ document.getElementById('prints').innerHTML=CARDS.map(([n,name,who])=>`
   <div class="card" data-merch-slot="print-${String(n).padStart(2,'0')}">
     <img loading="lazy" src="cards/${String(n).padStart(2,'0')}.webp" alt="${n} ${name}, ${who}">
     <h3>${n}. ${name}</h3><p>${who}</p>
-    <button disabled>Opening soon</button>
+    <button data-buy="print-${String(n).padStart(2,'0')}" disabled>Opening soon</button>
   </div>`).join('');
+
+/* Store wiring, same as the other stores: catalog in products.json,
+   Stripe payment link per product, Printify fulfillment.
+   Merch bot fills price and checkout_link, button goes live on its own. */
+fetch('products.json').then(r=>r.json()).then(cat=>{
+  const bySlot={}; cat.products.forEach(p=>bySlot[p.slot]=p);
+  document.querySelectorAll('[data-buy]').forEach(btn=>{
+    const p=bySlot[btn.dataset.buy];
+    if(p&&p.checkout_link){
+      btn.disabled=false;
+      btn.textContent=p.price?`Buy: ${p.price}`:'Buy now';
+      btn.onclick=()=>{location.href=p.checkout_link;};
+      const panel=btn.closest('[data-merch-slot]');
+      const priceEl=panel?panel.querySelector('.price'):null;
+      if(priceEl&&p.price) priceEl.textContent=p.price;
+    }
+  });
+}).catch(()=>{});
 </script>
 </body>
 </html>
