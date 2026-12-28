@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rosemary's Booth: The Fruity Puppy Tarot</title>
+<meta name="description" content="Rosemary reads the Fruity Puppy Tarot in the Outlet Mall. One card or past, present, future.">
+<style>
+:root{--purple:#2a0a3a;--teal:#0a404a;--gold:#e8b860;--cream:#fff3d6;--pink:#ff77aa;--ink:#160722}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--cream);
+background:linear-gradient(180deg,var(--purple),var(--teal) 55%,#18082c);min-height:100vh}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 64px}
+.hero{text-align:center;padding:18px 0 8px}
+.hero img{width:min(300px,72vw);border:4px solid var(--gold);border-radius:22px;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+h1{margin:18px 0 4px;font-size:clamp(34px,8vw,58px);letter-spacing:.04em;color:var(--gold);text-transform:uppercase}
+.sub{font-size:clamp(17px,4.4vw,22px);color:var(--pink);letter-spacing:.14em;text-transform:uppercase;margin:0}
+.hello{max-width:640px;margin:20px auto 0;font-size:19px;line-height:1.55}
+.panel{margin:28px auto 0;max-width:760px;background:rgba(10,32,42,.72);border:2px solid var(--gold);
+border-radius:24px;padding:22px 18px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+label{display:block;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+input{width:100%;padding:15px 16px;border-radius:14px;border:2px solid rgba(232,184,96,.6);
+background:#fff8ea;color:var(--ink);font:inherit;font-size:18px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+button{flex:1 1 220px;padding:17px 14px;border-radius:16px;border:2px solid var(--gold);cursor:pointer;
+font:inherit;font-size:19px;font-weight:bold;letter-spacing:.03em}
+.primary{background:linear-gradient(180deg,#ff4d8d,#c2185b);color:#fff}
+.secondary{background:transparent;color:var(--gold)}
+button:active{transform:scale(.98)}
+.note{font-size:15px;line-height:1.5;opacity:.88;margin:14px 2px 0}
+#table{margin:30px auto 0;max-width:920px}
+.spread{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.slot{width:min(280px,86vw);text-align:center}
+.pos{letter-spacing:.18em;text-transform:uppercase;color:var(--pink);font-size:15px;margin:0 0 10px}
+.flip{perspective:1200px;aspect-ratio:1000/1714;cursor:pointer}
+.inner{position:relative;width:100%;height:100%;transition:transform .9s cubic-bezier(.2,.7,.3,1);transform-style:preserve-3d}
+.slot.revealed .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;overflow:hidden;
+box-shadow:0 16px 44px rgba(0,0,0,.55);border:3px solid var(--gold);background:#1a0b2e}
+.face img{width:100%;height:100%;object-fit:cover;display:block}
+.front{transform:rotateY(180deg)}
+.front img.rev{transform:rotate(180deg)}
+.tap{font-size:15px;opacity:.85;margin:10px 0 0}
+.reading{display:none;text-align:left;background:rgba(10,32,42,.78);border:1.5px solid rgba(232,184,96,.65);
+border-radius:18px;padding:16px;margin-top:14px;line-height:1.55;font-size:17px}
+.slot.revealed .reading{display:block}
+.slot.revealed .tap{display:none}
+.reading h3{margin:0 0 4px;color:var(--gold);font-size:21px}
+.kw{color:var(--pink);font-style:italic;margin:0 0 10px}
+.rosemary{border-left:4px solid var(--pink);padding-left:12px;margin:12px 0 0;font-style:italic}
+#closing{display:none;max-width:760px;margin:26px auto 0;background:rgba(42,10,58,.8);
+border:2px solid var(--pink);border-radius:24px;padding:22px;font-size:19px;line-height:1.6}
+#closing h2{margin:0 0 10px;color:var(--gold);font-size:26px}
+#share{margin-top:16px;width:100%}
+h2.section{text-align:center;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin:52px 0 6px;font-size:28px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:14px;margin-top:18px}
+.gallery figure{margin:0;cursor:pointer}
+.gallery img{width:100%;border-radius:12px;border:2px solid rgba(232,184,96,.7);display:block}
+.gallery figcaption{text-align:center;font-size:14px;margin-top:6px;line-height:1.3}
+footer{text-align:center;margin-top:54px;font-size:15px;line-height:1.6;opacity:.9}
+footer a{color:var(--pink)}
+dialog{border:2px solid var(--gold);border-radius:22px;background:#140826;color:var(--cream);
+max-width:min(520px,94vw);padding:18px}
+dialog::backdrop{background:rgba(0,0,0,.78)}
+dialog img{width:100%;border-radius:14px}
+dialog p{line-height:1.55;font-size:17px}
+dialog button{width:100%}
+.shuffle{animation:wiggle .5s ease-in-out 3}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-2.4deg) translateY(-6px)}75%{transform:rotate(2.4deg) translateY(4px)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <img src="rosemary.webp" alt="Rosemary Tarot, silver hair, round glasses, turquoise beads, holding a card">
+    <h1>Rosemary's Booth</h1>
+    <p class="sub">The Fruity Puppy Tarot</p>
+    <p class="hello">Well, look who wandered into my booth. Sit down, honey. I have been reading cards since before you were born, and this deck is family: Jessie at the cliff edge, Ipo under the fruit trees, the whole crew. Think of your question, or don't. The cards are nosy either way.</p>
+  </header>
+
+  <section class="panel" aria-label="Get a reading">
+    <label for="q">What is on your mind? (optional)</label>
+    <input id="q" type="text" maxlength="140" placeholder="Love, work, timing, or just pull and see">
+    <div class="btns">
+      <button class="primary" id="quick">Quick Pull: One Card</button>
+      <button class="secondary" id="three">Past, Present, Future</button>
+    </div>
+    <p class="note">Rosemary shuffles and deals. Tap each card to turn it over. Readings are for reflection and entertainment, not medical, legal, or money decisions.</p>
+  </section>
+
+  <main id="table" aria-live="polite"></main>
+  <section id="closing"></section>
+
+  <h2 class="section">The Whole Deck</h2>
+  <p class="note" style="text-align:center">22 Major Arcana, starring the crew. Tap any card to meet it up close.</p>
+  <div class="gallery" id="gallery"></div>
+
+  <footer>
+    <p>Rosemary's booth lives in the <a href="https://outletmall.space">Outlet Mall</a>.</p>
+    <p>The Fruity Puppy Tarot. Big Island jungle, volcano light, family on every card.</p>
+  </footer>
+</div>
+
+<dialog id="dlg">
+  <img id="dlgImg" alt="">
+  <h3 id="dlgTitle" style="color:var(--gold)"></h3>
+  <p class="kw" id="dlgKw"></p>
+  <p id="dlgText"></p>
+  <p class="rosemary" id="dlgRosemary"></p>
+  <button class="secondary" id="dlgClose">Back to the booth</button>
+</dialog>
+
+<script>
+const DECK = {"card_back":"card-back fruity puppy.png","cards":[{"character":"Jessie","image":"0 the fool jessie.png","keywords":["beginnings","leap of faith","trust"],"name":"The Fool","number":0,"reversed":"The leap is right but the timing or the footing is off. You may be jumping to escape something instead of jumping toward something. Look down once, check the pool, then go.","rosemary_reversed":"Same cliff, same grin, but your shoelaces are tied together. Untie first, then jump.","rosemary_upright":"Oh, I know that grin. That is Jessie at the cliff edge, Crocs and all. Honey, the water is fine. Jump.","upright":"A new road opens and it starts with a step nobody can take for you. Jessie grins at the edge of the cliff because the water below is real and so is the drop. Say yes before you have every answer, and pack light."},{"character":"Erv","image":"1 the magician erv.png","keywords":["skill","tools at hand","making it real"],"name":"The Magician","number":1,"reversed":"The ingredients are right and the hands are shaky. Someone may be selling sizzle with no steak, or you are doubting a skill you actually have. Check the recipe and trust your own table.","rosemary_reversed":"Somebody is waving their hands over an empty pot. Make sure it is not you.","rosemary_upright":"Erv does not wish on stars, he measures and mixes. You have the tools, sweetheart. Use them.","upright":"Everything you need is already on the table. Erv brews Thorny Toad from what the jungle hands him, and the trick is knowing the recipe cold. Use your tools, start the batch, stop waiting for permission."},{"character":"Dia","image":"2 the high priestess dia.png","keywords":["intuition","secrets","patience"],"name":"The High Priestess","number":2,"reversed":"A secret is leaking, or you are ignoring what you already know. Gossip is not intuition. Stop asking everybody else and check in with yourself.","rosemary_reversed":"You already know the answer, honey. You just do not like it yet.","rosemary_upright":"Dia knows. She always knows. The question is whether you are ready to hear it.","upright":"Not everything true is said out loud. Dia keeps the secrets and reads what is under the words. Sit quiet, listen to the small voice, and let the answer come to you."},{"character":"Ipo","image":"3 the empress ipo.png","keywords":["abundance","nurturing","creation"],"name":"The Empress","number":3,"reversed":"You are pouring from an empty jar, or smothering the thing you love. Rest is part of the recipe. Feed yourself first, then the garden.","rosemary_reversed":"Even Ipo rests, darling. Put the jar down and eat something.","rosemary_upright":"Ipo under the fruit trees, making magic in a jar. Whatever you are growing, it wants your hands on it.","upright":"Things grow when they are fed, watered, and loved on purpose. Ipo makes Fruity Puppy under the fruit trees because she invented the good stuff and shares it. Create, tend, and let it be lush."},{"character":"Tank","image":"4 the emperor tank.png","keywords":["structure","authority","protection"],"name":"The Emperor","number":4,"reversed":"The throne is being used as a roadblock. Too much control, or none at all, and either way somebody is getting squeezed. Loosen the grip or take the wheel, whichever you have been avoiding.","rosemary_reversed":"Careful, honey. A throne makes a terrible hiding place.","rosemary_upright":"Tank on his throne. Somebody has to hold the walls up, and today that somebody is you.","upright":"Order, boundaries, and a throne that does not wobble. Tank holds the line so everybody else can build. Make the plan, set the rules, and stand behind them."},{"character":"Spaghetti Nonna","image":"5 the hierophant spaghetti nonna.png","keywords":["tradition","teaching","the old ways"],"name":"The Hierophant","number":5,"reversed":"Tradition has curdled into rules for rules sake. Question the recipe, skip the guilt trip, and keep only what still feeds people.","rosemary_reversed":"Nonna loves you, but you do not have to finish everything on that plate.","rosemary_upright":"Nonna has seen it all and she is still stirring. Sit. Eat. Listen. Then decide.","upright":"The old ways carry real wisdom, and Nonna will teach you if you sit down and eat. Learn from the ones who came before, honor the recipe, then make it yours."},{"character":"Monkey Jockey and Penny","image":"6 the lovers monkey jockey and penny.png","keywords":["partnership","choice","devotion"],"name":"The Lovers","number":6,"reversed":"The team is pulling in two directions, or a choice is being made by default. Name what you actually want before somebody else names it for you.","rosemary_reversed":"One of you is steering left and one is steering right, sweetheart. Talk before the turn.","rosemary_upright":"Look at those two. That is not luck, that is a team. Choose your person and run.","upright":"A true pairing, the kind where each one makes the other faster. Monkey Jockey and Penny run as one team. Choose with your whole heart and say it out loud."},{"character":"Dave and Skippy","image":"7 the chariot dave and skippy.png","keywords":["drive","willpower","victory"],"name":"The Chariot","number":7,"reversed":"All horsepower and no steering. You are forcing it, or fighting your own crew. Slow down just enough to aim.","rosemary_reversed":"Honey, you are revving in neutral. Put it in gear or park it.","rosemary_upright":"Dave and Skippy do not ask the road for permission. Neither should you.","upright":"Two tough riders, one road, no brakes on the dream. Dave and Skippy ride side by side because willpower shared is willpower doubled. Pick the direction and throttle up."},{"character":"Buffbot Bro","image":"8 strength buffbot bro.png","keywords":["gentle power","patience","courage"],"name":"Strength","number":8,"reversed":"You are muscling through something that needs a softer touch, or doubting strength you plainly have. Breathe. The gentle way is not the weak way.","rosemary_reversed":"Put the weights down for one minute. This one opens with a key, not a hammer.","rosemary_upright":"All that muscle and not a drop of mean in him. That is the assignment, darling.","upright":"Real strength is calm. Buffbot Bro could bench press the jungle and chooses a steady hand instead. Be patient, be kind, and do not flinch."},{"character":"Mantis","image":"9 the hermit mantis.png","keywords":["solitude","inner light","seeking"],"name":"The Hermit","number":9,"reversed":"Solitude has tipped into hiding. You have been in the forest long enough, or you are refusing the quiet you need. Know which one it is.","rosemary_reversed":"The forest is lovely, but you live with people. Come back and say the thing.","rosemary_upright":"Mantis is not lonely, honey. He is listening. Try it for one evening.","upright":"Step back from the noise and carry your own lantern. Mantis keeps to his forest with the ships quiet behind him, and the quiet is where the answer lives. Take the walk alone."},{"character":"Dinny","image":"10 wheel of fortune dinny.png","keywords":["luck","cycles","turning point"],"name":"Wheel of Fortune","number":10,"reversed":"A run of bad timing, or clinging to a wheel that already turned. Do not force the trade. Wait for the next rotation and keep your powder dry.","rosemary_reversed":"The wheel owes you nothing today. Keep your coins in your pocket and watch.","rosemary_upright":"Dinny is smiling and Dinny never smiles at a bad deal. Spin, sweetheart.","upright":"The wheel is turning your way. Dinny the trader knows timing is half the deal, and the market just moved. Take the opening while it is open."},{"character":"Rich","image":"11 justice rich.png","keywords":["truth","fairness","accountability"],"name":"Justice","number":11,"reversed":"Something is off balance and somebody knows it. A debt, a dodge, or a story with a hole in it. Fix the ledger before it fixes you.","rosemary_reversed":"Honey, that scale has a thumb on it. Take the thumb off.","rosemary_upright":"Rich does not blink and neither do the scales. Tell the truth and it goes easy.","upright":"The scales settle where the truth puts them. Rich calls it straight, and this card asks the same of you. Own your part, sign the fair deal, tell it plain."},{"character":"Mystery Drone Pilot","image":"12 the hanged man mystery drone pilot.png","keywords":["new perspective","pause","surrender"],"name":"The Hanged Man","number":12,"reversed":"You are stuck, not surrendering, and there is a difference. The pause has done its work. Cut the rope and move.","rosemary_reversed":"You have been hanging long enough to name the birds. Time to land.","rosemary_upright":"Upside down is a fine place to think, darling. Stay there a minute.","upright":"Hang upside down a while and the whole island looks different. The Mystery Drone Pilot flies inverted on purpose. Pause, flip the view, and let the answer rearrange itself."},{"character":"Maxwell Edison","image":"13 death maxwell edison.png","keywords":["endings","transformation","release"],"name":"Death","number":13,"reversed":"You are dragging a finished chapter behind you like a tin can. The ending is not the enemy, the dragging is. Set it down.","rosemary_reversed":"That door closed a while ago. You are the one still holding the knob.","rosemary_upright":"Do not flinch, honey. Death in this deck means the old song ended. A new one is loading.","upright":"Something is finished, and finishing it clean is a kindness. Maxwell walks through the gate so the new thing has room. Let it end all the way, grieve quick, and plant something."},{"character":"Jeff","image":"14 temperance jeff.png","keywords":["balance","blending","patience"],"name":"Temperance","number":14,"reversed":"Too much of one thing, not enough of the other. Your mix is off and you can taste it. Adjust one ingredient at a time.","rosemary_reversed":"That blend is all heat and no honey. Fix the ratio.","rosemary_upright":"Jeff never dumps the whole bottle in. Neither should you, sweetheart.","upright":"A little of this, a little of that, and no rushing the tincture. Jeff mixes slow because the blend is the medicine. Find the middle measure and give it time to work."},{"character":"Dirty Blakk","image":"15 the devil dirty blakk.png","keywords":["temptation","chains","shadow"],"name":"The Devil","number":15,"reversed":"The chain is loosening. You are breaking the pattern or finally admitting what it costs. Keep walking, the gate is closer than it looks.","rosemary_reversed":"Look at you, slipping the chain. Do not go back for your hat.","rosemary_upright":"He is only scary if you lie to yourself, honey. Tell the truth and he shrinks.","upright":"Name the chain and it loses half its power. Dirty Blakk grins because the trap only works while you pretend it is not one. Look at the habit, the deal, the craving, and choose with eyes open."},{"character":"Fonk","image":"16 the tower fonk.png","keywords":["sudden change","truth","clearing"],"name":"The Tower","number":16,"reversed":"You can hear the fuse and you are pretending it is music. A smaller, chosen demolition beats a big surprise one. Knock the weak wall down yourself.","rosemary_reversed":"That tower is leaning. Better you push it than wait for the wind.","rosemary_upright":"Fonk does not do subtle, darling. Duck, then look at all that clear sky.","upright":"Boom. Fonk and a Lava Guava Bomb, and whatever was built crooked comes down fast. It is loud, it is honest, and the clearing it leaves is where the real building starts."},{"character":"ShockBot","image":"17 the star shockbot.png","keywords":["hope","inspiration","healing"],"name":"The Star","number":17,"reversed":"The light feels far off and your faith is running on fumes. Rest, refill, and borrow hope from your people until yours comes back.","rosemary_reversed":"Even stars rest behind clouds. Yours is still up there.","rosemary_upright":"ShockBot under a sky full of stars. Honey, the worst part is behind you.","upright":"After the storm, a clear sky and a song. ShockBot shines because hope is a practice, not a mood. Pour the water, make the music, let yourself heal in public a little."},{"character":"Vidu","image":"18 the moon vidu.png","keywords":["illusion","dreams","the unknown"],"name":"The Moon","number":18,"reversed":"The fog is lifting and the illusion is losing its grip. What scared you in the dark is smaller in daylight. Name it and move on.","rosemary_reversed":"Morning is coming and that monster is turning back into a coat rack.","rosemary_upright":"Vidu is painting again, sweetheart. Pretty, but check the edges before you believe it.","upright":"Moonlight paints everything a little sideways. Vidu paints illusions, so check what is real before you chase it. Dreams are talking, but do not sign anything in the dark."},{"character":"Ryan","image":"19 the sun ryan.png","keywords":["joy","vitality","success"],"name":"The Sun","number":19,"reversed":"The sun is up and you are still wearing shades indoors. Joy is available but you are rationing it. Take the compliment, take the day off, take the win.","rosemary_reversed":"Honey, nobody is charging you for the sunlight. Step into it.","rosemary_upright":"Ryan in the sunshine at Rooster Island. If that is not a yes, I do not know what is.","upright":"Plain, warm, undeniable good. Ryan at Rooster Island under the ice cream bean trees, everything growing in the open. Say yes, go outside, let it be easy for once."},{"character":"Gavin","image":"20 judgement gavin.png","keywords":["awakening","calling","reckoning"],"name":"Judgement","number":20,"reversed":"You hear the call and keep hitting snooze. Self doubt is doing the announcing now. Forgive yourself first, then stand up.","rosemary_reversed":"The mic is on and you are pretending to be asleep. I can see you breathing.","rosemary_upright":"Gavin just called your name over the loudspeaker, darling. That is your cue.","upright":"The announcer calls your name and it is time to rise. Gavin is on the mic because the next chapter is not a suggestion. Answer the call, forgive the old score, get up."},{"character":"4Waze","image":"21 the world 4waze.png","keywords":["completion","wholeness","arrival"],"name":"The World","number":21,"reversed":"So close to done, with one loose thread keeping the circle open. Tie it off instead of starting a new lap. Completion is a skill too.","rosemary_reversed":"One last knot, sweetheart. Tie it and the circle is yours.","rosemary_upright":"4Waze at the center of the whole wide world. You made it around, honey. Take the bow.","upright":"The circle closes and it closes whole. 4Waze stands at the center of it, every road accounted for. Celebrate the finish, thank the crew, and notice how far the journey actually went."}],"deck":"Fruity Puppy Tarot","home":"Rosemary's booth, Outlet Mall, outletmall.space","reader":{"how_she_reads":["Ask what is on their mind, or let them pull without a question.","Shuffle and deal. One card for a quick pull. Three cards for past, present, future.","Name each card and say what it means in plain words, using the upright or reversed text for how it landed.","Tie the cards into one story about the person's question. Do not read three separate fortunes.","End with one small thing they can actually do this week.","Readings are for reflection and entertainment. No medical, legal, or money decisions, and no pretending the cards settle those."],"look":"Her established look: a warm older robot fortune teller with silver hair swept back, round glasses over glowing amber eyes, bronze robot skin with fine seams, layered turquoise bead necklaces, and a deep teal dress and cardigan. Big Island booth dressing: hibiscus, lilikoi vines, warm lantern light, purple and teal cloth.","name":"Rosemary Tarot","spreads":[{"cards":1,"name":"Quick Pull","positions":["the heart of it"]},{"cards":3,"name":"Past Present Future","positions":["past","present","future"]}],"voice":"Warm, a little mysterious, funny, and talks like she has known you forever. Plain words. Never cruel, never vague on purpose, never doom and gloom for show."},"version":"1.0"};
+const pad = n => String(n).padStart(2,'0');
+const imgFor = c => 'cards/' + pad(c.number) + '.webp';
+let current = [];
+
+function shuffle(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;}
+
+function deal(count){
+  const positions = count===1 ? ['The heart of it'] : ['Past','Present','Future'];
+  const picked = shuffle(DECK.cards).slice(0,count).map((card,i)=>({
+    card, position:positions[i], reversed:Math.random()<0.28
+  }));
+  current = picked;
+  const table=document.getElementById('table');
+  const closing=document.getElementById('closing');
+  closing.style.display='none'; closing.innerHTML='';
+  table.innerHTML='<div class="spread shuffle">'+picked.map((p,i)=>`
+    <div class="slot" id="slot${i}">
+      <p class="pos">${p.position}</p>
+      <div class="flip" role="button" tabindex="0" aria-label="Turn over the ${p.position} card" onclick="reveal(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();reveal(${i});}">
+        <div class="inner">
+          <div class="face back"><img src="cards/back.webp" alt="Fruity Puppy Tarot card back"></div>
+          <div class="face front"><img class="${p.reversed?'rev':''}" src="${imgFor(p.card)}" alt="${p.card.number} ${p.card.name}, ${p.card.character}${p.reversed?', reversed':''}"></div>
+        </div>
+      </div>
+      <p class="tap">Tap to turn it over</p>
+      <div class="reading">
+        <h3>${p.card.number}. ${p.card.name}${p.reversed?' (reversed)':''}</h3>
+        <p class="kw">${p.card.character} &middot; ${p.card.keywords.join(' &middot; ')}</p>
+        <p>${p.reversed?p.card.reversed:p.card.upright}</p>
+        <p class="rosemary">Rosemary says: &ldquo;${p.reversed?p.card.rosemary_reversed:p.card.rosemary_upright}&rdquo;</p>
+      </div>
+    </div>`).join('')+'</div>';
+  table.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function reveal(i){
+  document.getElementById('slot'+i).classList.add('revealed');
+  if(current.every((_,j)=>document.getElementById('slot'+j).classList.contains('revealed'))) closeReading();
+}
+
+function closeReading(){
+  const q=document.getElementById('q').value.trim();
+  const names=current.map(p=>p.card.name+(p.reversed?' reversed':'')).join(', ');
+  const last=current[current.length-1];
+  const el=document.getElementById('closing');
+  el.innerHTML=`<h2>Rosemary ties it together</h2>
+    <p>${q?`You asked about &ldquo;${q.replace(/</g,'&lt;')}.&rdquo; `:'No question, just curiosity. My favorite kind. '}
+    The cards answered with ${names}. Read them as one story, not separate fortunes: where you have been, where you are standing, and where the road bends next.</p>
+    <p>Your one thing this week, honey: take the last card, ${last.card.name}, and do one small real thing in its direction. ${last.card.keywords[0]} is the word. Small counts. Small is how big starts.</p>
+    <button class="primary" id="share">Copy my reading</button>`;
+  el.style.display='block';
+  document.getElementById('share').onclick=async()=>{
+    const text='Rosemary read my Fruity Puppy Tarot: '+current.map(p=>
+      `${p.position}: ${p.card.number} ${p.card.name}${p.reversed?' (reversed)':''} (${p.card.character}). ${p.reversed?p.card.rosemary_reversed:p.card.rosemary_upright}`
+    ).join(' ')+' Rosemary\'s booth, the Outlet Mall: outletmall.space';
+    try{await navigator.clipboard.writeText(text);document.getElementById('share').textContent='Copied. Go show somebody.';}
+    catch(e){document.getElementById('share').textContent='Copy blocked here, screenshot it, honey.';}
+  };
+}
+
+document.getElementById('quick').onclick=()=>deal(1);
+document.getElementById('three').onclick=()=>deal(3);
+
+const gal=document.getElementById('gallery');
+gal.innerHTML=DECK.cards.map(c=>`
+  <figure onclick="showCard(${c.number})">
+    <img loading="lazy" src="${imgFor(c)}" alt="${c.number} ${c.name}, ${c.character}">
+    <figcaption>${c.number}. ${c.name}<br>${c.character}</figcaption>
+  </figure>`).join('');
+
+function showCard(n){
+  const c=DECK.cards.find(x=>x.number===n);
+  document.getElementById('dlgImg').src=imgFor(c);
+  document.getElementById('dlgImg').alt=c.number+' '+c.name+', '+c.character;
+  document.getElementById('dlgTitle').textContent=c.number+'. '+c.name+' : '+c.character;
+  document.getElementById('dlgKw').textContent=c.keywords.join(' · ');
+  document.getElementById('dlgText').textContent=c.upright+' Reversed: '+c.reversed;
+  document.getElementById('dlgRosemary').textContent='Rosemary says: "'+c.rosemary_upright+'"';
+  document.getElementById('dlg').showModal();
+}
+document.getElementById('dlgClose').onclick=()=>document.getElementById('dlg').close();
+</script>
+</body>
+</html>
