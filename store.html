@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rosemary's Tarot Shop | Fruity Puppy Outlet Mall</title>
-<meta name="description" content="The Fruity Puppy Tarot deck, card art prints and the mystical drop, from Rosemary's tarot shop in the Fruity Puppy Outlet Mall.">
+<meta name="description" content="The Fruity Puppy Tarot deck, card art prints and partner incense, from Rosemary's tarot shop in the Fruity Puppy Outlet Mall.">
 <meta name="theme-color" content="#1c0f2e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -90,32 +90,9 @@ display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align
 .sechead h2{font-size:clamp(22px,6vw,30px);color:var(--gold2)}
 .sechead .count{font-size:13px;color:var(--muted);white-space:nowrap}
 
-/* mystical drop: product tiles with mockups */
-.shelf{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-@media(min-width:760px){.shelf{grid-template-columns:repeat(4,1fr)}}
-.prod{background:rgba(255,246,232,.06);border:1px solid rgba(232,184,96,.35);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
-.stage{position:relative;aspect-ratio:1/1;background:radial-gradient(circle at 50% 38%,#4a2470,#1c0f2e 75%);display:grid;place-items:center;overflow:hidden}
-.stage .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.meta{padding:12px 12px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
-.meta h3{font-size:15px;line-height:1.2;color:var(--cream)}
-.meta p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.4;flex:1}
-.meta .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
 .price{font:800 17px Inter,sans-serif;color:var(--gold2)}
 .mini{white-space:nowrap;appearance:none;border:0;border-radius:999px;padding:9px 12px;font:800 12.5px Inter,sans-serif;background:var(--pink);color:#2a1430;cursor:pointer}
 .mini:disabled{background:rgba(255,246,232,.14);color:var(--muted);cursor:default}
-/* mockup pieces */
-.mock{position:relative;width:76%;height:76%}
-.mock svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5))}
-.mock .on{position:absolute;object-fit:cover;border-radius:3px}
-.m-poster .mat{position:absolute;left:18%;top:4%;width:64%;height:92%;background:#1c0f2e;border:6px solid #f3e7d3;box-shadow:0 14px 24px rgba(0,0,0,.55);display:grid;place-items:center}
-.m-poster .mat img{width:78%;border-radius:4px}
-.m-sticker img{position:absolute;left:24%;top:6%;width:52%;border:5px solid #fff;border-radius:12px;transform:rotate(-8deg);box-shadow:0 10px 20px rgba(0,0,0,.5)}
-.m-sticker .holo{position:absolute;left:24%;top:6%;width:52%;height:88%;border-radius:12px;transform:rotate(-8deg);mix-blend-mode:screen;opacity:.55;
-background:linear-gradient(115deg,transparent 30%,#7fffe9 42%,#ff9de0 50%,#fff59b 58%,transparent 70%);background-size:250% 100%;animation:holo 3.5s linear infinite}
-@keyframes holo{from{background-position:120% 0}to{background-position:-120% 0}}
-.m-tapestry .rod{position:absolute;left:12%;right:12%;top:3%;height:4px;background:#c9a56a;border-radius:2px}
-.m-tapestry img{position:absolute;left:18%;top:5%;width:64%;height:92%;object-fit:cover;object-position:50% 30%;box-shadow:0 14px 24px rgba(0,0,0,.55)}
-
 /* card prints: swipe rail instead of a 22 tile wall */
 .rail{display:grid;grid-auto-flow:column;grid-auto-columns:46%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
 padding:4px 16px 14px;margin:0 -16px;scrollbar-width:none}
@@ -192,9 +169,6 @@ font:800 24px Cinzel,serif;color:#2a1430}
     </div>
   </section>
 
-  <div class="sechead"><h2>The Mystical Drop</h2><span class="count" id="dropCount"></span></div>
-  <div class="shelf" id="drop"></div>
-
   <div class="sechead"><h2>Card Art Prints</h2><span class="count">8 x 10 matte poster</span></div>
   <p class="swipehint">Swipe the rail and pick your card.</p>
   <div class="rail" id="prints"></div>
@@ -221,7 +195,7 @@ font:800 24px Cinzel,serif;color:#2a1430}
   <a class="door" id="nextDoor" href="#" aria-label="Next door: Future Ancients">
     <div class="knob">FA</div>
     <div><h3>Next door: Future Ancients &rarr;</h3>
-    <p>Rosemary's overflow. Metaphysical gear, crystals, smoke and Official Witch Gear.</p></div>
+    <p>Rosemary's overflow. Metaphysical gear, Official Witch Gear, and the candle, tote, tapestry and sticker from this deck.</p></div>
   </a>
 
   <p class="fine">Checkout opens as each Stripe link lands. Shipping is figured at checkout. Readings are for reflection and entertainment, not medical, legal or money decisions. Card art printed exactly as painted.</p>
@@ -245,8 +219,7 @@ const MALL={hallway:'https://outletmall.space',next:{name:'Future Ancients',url:
 })();
 
 /* Approved prices (Jessie approved the merch bot's proposals, Dec 27). products.json wins when it has a price. */
-const LIST_PRICE={'printed-deck':'$15.99',print:'$10.99',candle:'$14.99','tapestry-moon':'$20.99',journal:'$11.99',
-'zipper-pouch':'$8.99','sticker-star':'$8.99','tee-card-back':'$17.99','hoodie-card-back':'$29.99','tote-empress':'$12.99'};
+const LIST_PRICE={'printed-deck':'$15.99',print:'$10.99'};
 
 const CARDS=[[0,"The Fool","Jessie"],[1,"The Magician","Erv"],[2,"The High Priestess","Dia"],[3,"The Empress","Ipo"],
 [4,"The Emperor","Tank"],[5,"The Hierophant","Spaghetti Nonna"],[6,"The Lovers","Monkey Jockey and Penny"],
@@ -255,44 +228,6 @@ const CARDS=[[0,"The Fool","Jessie"],[1,"The Magician","Erv"],[2,"The High Pries
 [15,"The Devil","Dirty Blakk"],[16,"The Tower","Fonk"],[17,"The Star","ShockBot"],[18,"The Moon","Vidu"],
 [19,"The Sun","Ryan"],[20,"Judgement","Gavin"],[21,"The World","4Waze"]];
 const pad=n=>String(n).padStart(2,'0');
-
-/* Product silhouettes for the mockups */
-const SVG={
-tee:'<svg viewBox="0 0 200 200"><path fill="#f4efe8" d="M62 32 86 22q14 14 28 0l24 10 36 26-18 28-16-8v104H60V78l-16 8-18-28z"/></svg>',
-hoodie:'<svg viewBox="0 0 200 200"><path fill="#f4efe8" d="M64 40q8-28 36-28t36 28l36 22-12 60-14-4v66H54v-66l-14 4-12-60z"/></svg>',
-tote:'<svg viewBox="0 0 200 200"><path d="M76 72q0-46 24-46t24 46" stroke="#cdb48a" stroke-width="7" fill="none"/><path fill="#efe2c6" d="M46 70h108l8 116H38z"/></svg>',
-candle:'<svg viewBox="0 0 200 200"><rect x="58" y="40" width="84" height="20" rx="4" fill="#1a1a1a"/><path fill="#c8761e" d="M62 58h76v118q0 10-10 10H72q-10 0-10-10z"/><path fill="rgba(255,220,150,.35)" d="M68 64h10v112h-10z"/></svg>',
-journal:'<svg viewBox="0 0 200 200"><rect x="52" y="24" width="104" height="156" rx="6" fill="#1c0f2e"/><rect x="52" y="24" width="12" height="156" fill="#120a1d"/></svg>',
-pouch:'<svg viewBox="0 0 200 200"><rect x="30" y="56" width="140" height="100" rx="14" fill="#f4efe8"/><path d="M38 64h124" stroke="#999" stroke-width="3" stroke-dasharray="4 3"/><circle cx="160" cy="64" r="6" fill="#c9a56a"/></svg>'
-};
-/* where the art sits on each silhouette, in percent of the mock box */
-const ON={tee:[36,26,28,40],hoodie:[34,34,32,46],tote:[33,42,34,44],candle:[38,40,24,36],journal:[34,17,56,72],pouch:[40,36,20,30]};
-function mock(kind,src){
-  if(kind==='poster') return `<div class="mock m-poster"><div class="mat"><img src="${src}" alt=""></div></div>`;
-  if(kind==='sticker') return `<div class="mock m-sticker"><img src="${src}" alt=""><div class="holo"></div></div>`;
-  if(kind==='tapestry') return `<div class="mock m-tapestry"><div class="rod"></div><img src="${src}" alt=""></div>`;
-  const [l,t,w,h]=ON[kind];
-  return `<div class="mock">${SVG[kind]}<img class="on" src="${src}" alt="" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%"></div>`;
-}
-
-const DROP=[
- {slot:'candle',title:'Ritual Candle',desc:'Scented soy, 9 oz amber jar, card back label.',kind:'candle',art:'cards/back.webp'},
- {slot:'hoodie-card-back',title:'Card Back Hoodie',desc:'White pullover, the card back across the back. S to 2XL.',kind:'hoodie',art:'cards/back.webp'},
- {slot:'tapestry-moon',title:'The Moon Tapestry',desc:'26 x 36 wall hanging. Vidu under the moon.',kind:'tapestry',art:'cards/18.webp'},
- {slot:'tee-card-back',title:'Card Back Tee',desc:'White tee, Fruity Puppy card back. S to 2XL.',kind:'tee',art:'cards/back.webp'},
- {slot:'tote-empress',title:'The Empress Tote',desc:'Natural tote, Ipo under the fruit trees.',kind:'tote',art:'cards/03.webp'},
- {slot:'journal',title:'Reading Journal',desc:'Matte hardcover. Write down what the cards said.',kind:'journal',art:'cards/back.webp'},
- {slot:'sticker-star',title:'The Star Holo Sticker',desc:'Die cut holographic. ShockBot, 4, 5 or 6 in.',kind:'sticker',art:'cards/17.webp'},
- {slot:'zipper-pouch',title:'Deck Pouch',desc:'Zipper pouch that fits the deck. Card back print.',kind:'pouch',art:'cards/back.webp'}
-];
-document.getElementById('dropCount').textContent=DROP.length+' pieces';
-document.getElementById('drop').innerHTML=DROP.map(p=>`
- <article class="prod" data-merch-slot="${p.slot}">
-  <div class="stage" data-art="art/${p.slot}.webp">${mock(p.kind,p.art)}</div>
-  <div class="meta"><h3>${p.title}</h3><p>${p.desc}</p>
-   <div class="row"><span class="price" data-price="${p.slot}">${LIST_PRICE[p.slot]}</span>
-   <button class="mini" data-buy="${p.slot}" disabled>Soon</button></div></div>
- </article>`).join('');
 
 document.getElementById('prints').innerHTML=CARDS.map(([n,name,who])=>`
  <article class="print" data-merch-slot="print-${pad(n)}">

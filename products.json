@@ -190,62 +190,6 @@
       "price": "$10.99",
       "checkout_link": "",
       "fulfillment": "printify"
-    },
-    {
-      "slot": "candle",
-      "title": "Scented Soy Candle, Card Back",
-      "price": "$14.99",
-      "checkout_link": "",
-      "fulfillment": "printify"
-    },
-    {
-      "slot": "tapestry-moon",
-      "title": "18. The Moon Wall Tapestry",
-      "price": "$20.99",
-      "checkout_link": "",
-      "fulfillment": "printify"
-    },
-    {
-      "slot": "journal",
-      "title": "Matte Hardcover Journal, Card Back",
-      "price": "$11.99",
-      "checkout_link": "",
-      "fulfillment": "printify"
-    },
-    {
-      "slot": "zipper-pouch",
-      "title": "Zipper Pouch, Card Back",
-      "price": "$8.99",
-      "checkout_link": "",
-      "fulfillment": "printify"
-    },
-    {
-      "slot": "sticker-star",
-      "title": "17. The Star Holographic Sticker",
-      "price": "$8.99",
-      "checkout_link": "",
-      "fulfillment": "printify"
-    },
-    {
-      "slot": "tee-card-back",
-      "title": "White Tee, Card Back",
-      "price": "$17.99",
-      "checkout_link": "",
-      "fulfillment": "printify"
-    },
-    {
-      "slot": "hoodie-card-back",
-      "title": "White Pullover Hoodie, Card Back",
-      "price": "$29.99",
-      "checkout_link": "",
-      "fulfillment": "printify"
-    },
-    {
-      "slot": "tote-empress",
-      "title": "3. The Empress Natural Tote",
-      "price": "$12.99",
-      "checkout_link": "",
-      "fulfillment": "printify"
     }
   ]
 }
