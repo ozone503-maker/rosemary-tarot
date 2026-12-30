@@ -247,7 +247,7 @@ let mode=1, fanDeck=[], picked=[];
    reading count live here so they carry between visits. If the brain can't
    be reached, the booth falls back to dealing on its own. */
 const BRAIN='https://rosemary-tarot.vercel.app/api/reading';
-let brainOut=null, brainCards=null, shuffleBusy=false;
+let brainOut=null, brainCards=null, shuffleBusy=false, brainNote='';
 function visitorId(){
   let v=localStorage.getItem('rosemary-visitor');
   if(!v){v='v-'+Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('rosemary-visitor',v);}
@@ -259,7 +259,7 @@ function readingsCount(){
   return parseInt(n,10)||0;
 }
 async function askRosemary(){
-  brainOut=null; brainCards=null;
+  brainOut=null; brainCards=null; brainNote='';
   const body={spread:mode===3?'past-present-future':'quick-pull',question:document.getElementById('q').value.trim(),
     visitor_id:visitorId(),kdu:kduPurse(),readings_done:readingsCount()};
   let res,data;
@@ -278,6 +278,7 @@ async function askRosemary(){
   brainOut=data;
   brainCards=data.cards.map(c=>({card:DECK.cards.find(x=>x.number===c.number)||DECK.cards[0],reversed:!!c.reversed,brain:c}));
   const note=m.first_reading_free?'First one is on Rosemary, honey.':`${m.cost_kdu} Kudoken, thank you kindly. ${m.kdu_after} left in your purse.`;
+  brainNote=note;
   return {ok:true,note};
 }
 function dealFromBrain(){
@@ -314,7 +315,7 @@ function closeWithBrain(){
   el.innerHTML=`<h2>Rosemary ties it together</h2>
     ${b.greeting?`<p>${esc(b.greeting)}</p>`:''}
     <p>${esc(b.reading)}</p>
-    ${b.this_week?`<p><b>Your one thing this week:</b> ${esc(b.this_week)}</p>`:''}
+    ${b.this_week?`<p><b>Your one thing this week:</b> ${esc(String(b.this_week).replace(/^\s*one (small )?thing this week:\s*/i,''))}</p>`:''}
     ${b.closing?`<p class="note">${esc(b.closing)}</p>`:''}
     <button class="primary" id="share">Copy my reading</button>`;
   el.style.display='block';
@@ -387,8 +388,8 @@ async function shuffleAndFan(){
       fan.innerHTML=fanDeck.map((p,i)=>
         `<button aria-label="Face down card ${i+1}" onclick="pickCard(${i},this)"><img src="cards/back.webp" alt=""></button>`).join('');
       fan.style.display='grid';
-      msg.textContent = mode===1 ? 'Now touch one. The one your eye keeps landing on.'
-                                 : 'Now touch three, in the order they call to you.';
+      msg.textContent = (brainNote?brainNote+' ':'')+(mode===1 ? 'Now touch one. The one your eye keeps landing on.'
+                                 : 'Now touch three, in the order they call to you.');
       fan.scrollIntoView({behavior:'smooth',block:'center'});
     }
   },260);
