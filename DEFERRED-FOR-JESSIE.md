@@ -19,3 +19,5 @@ One list, given to Jessie all at once when everything else is done. Crew: do not
 - Moon Tea Merch: publish OK for the 26 unpublished Printify drafts (shop 4867886) plus their off-pattern prices, then Stripe links. Until then they show Not on sale yet. (Grok merch bot)
 - Desert Squirt Merch: publish OK for the 26 unpublished Printify drafts (shop 4867886) plus their off-pattern prices, then Stripe links. Until then they show Not on sale yet. (Grok merch bot)
 - Lava-Guava Merch: publish OK for the 26 unpublished Printify drafts (shop 4867886) plus their off-pattern prices, then Stripe links. Until then they show Not on sale yet. (Grok merch bot)
+- FlashTown cat room: the 12 cats need their names. Name tags read Name goes here until then (outlet-mall units/flashtown/cats.json). (Claude Duet)
+- FlashTown Merch: publish OK for the 11 FlashTown Hawaii retro animal pieces (moved from Fruity Puppy Merch, shop 4867886), then Stripe links. Until then they show Not on sale yet. (Claude Duet)
