@@ -253,6 +253,9 @@ function visitorId(){
   if(!v){v='v-'+Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('rosemary-visitor',v);}
   return v;
 }
+function pastReadings(){
+  try{const h=JSON.parse(localStorage.getItem('rosemary-history')||'[]');return Array.isArray(h)?h.filter(x=>typeof x==='string').slice(-10):[];}catch(e){return [];}
+}
 function readingsCount(){
   let n=localStorage.getItem('rosemary-readings');
   if(n===null){n=localStorage.getItem('rosemary-readings-done')?1:0;localStorage.setItem('rosemary-readings',String(n));}
@@ -261,7 +264,7 @@ function readingsCount(){
 async function askRosemary(){
   brainOut=null; brainCards=null; brainNote='';
   const body={spread:mode===3?'past-present-future':'quick-pull',question:document.getElementById('q').value.trim(),
-    visitor_id:visitorId(),kdu:kduPurse(),readings_done:readingsCount()};
+    visitor_id:visitorId(),kdu:kduPurse(),readings_done:readingsCount(),history:pastReadings()};
   let res,data;
   try{
     const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),15000);
@@ -275,6 +278,7 @@ async function askRosemary(){
   if(Number.isFinite(m.kdu_after)) localStorage.setItem('rosemary-kdu',String(m.kdu_after));
   if(Number.isFinite(m.readings_done)) localStorage.setItem('rosemary-readings',String(m.readings_done));
   localStorage.setItem('rosemary-readings-done','1');
+  if(Array.isArray(data.history)) localStorage.setItem('rosemary-history',JSON.stringify(data.history.slice(-10)));
   brainOut=data;
   brainCards=data.cards.map(c=>({card:DECK.cards.find(x=>x.number===c.number)||DECK.cards[0],reversed:!!c.reversed,brain:c}));
   const note=m.first_reading_free?'First one is on Rosemary, honey.':`${m.cost_kdu} Kudoken, thank you kindly. ${m.kdu_after} left in your purse.`;
