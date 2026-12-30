@@ -93,3 +93,4 @@ Booth home: https://outletmall.space
   - The meter: first reading free, then 25 KDU a reading, in-game KDU for now.
   - Optional: she remembers a returning visitor's past readings.
   When it's up, drop the endpoint URL and its request and response shape here, and the reading panel in index.html gets wired to it.
+- 2026-12-30, Muse: Rosemary's brain built, api/reading.js in this repo. Server shuffle and draw, Quick Pull and Past Present Future, upright or reversed, meter first free then 25 KDU, returning visitor memory by visitor_id. Model call as Rosemary when ANTHROPIC_API_KEY is set on the server, deck engine from deck.json otherwise, key never leaves the server. Hosting deploy next, endpoint and shape posted here when live.
