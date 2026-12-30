@@ -189,6 +189,7 @@ function reveal(i){
 }
 
 function closeReading(){
+  if(brainOut){ closeWithBrain(); return; }
   const q=document.getElementById('q').value.trim();
   const names=current.map(p=>p.card.name+(p.reversed?' reversed':'')).join(', ');
   const last=current[current.length-1];
@@ -240,13 +241,104 @@ function readingGate(){
   return {ok:true, note:`${READING_KDU} Kudoken, thank you kindly. ${bal} left in your purse.`};
 }
 let mode=1, fanDeck=[], picked=[];
+
+/* Rosemary's brain, built and hosted by Muse. The server shuffles, draws,
+   reads and runs the meter (first reading free, then 25 KDU). The purse and
+   reading count live here so they carry between visits. If the brain can't
+   be reached, the booth falls back to dealing on its own. */
+const BRAIN='https://rosemary-tarot.vercel.app/api/reading';
+let brainOut=null, brainCards=null, shuffleBusy=false;
+function visitorId(){
+  let v=localStorage.getItem('rosemary-visitor');
+  if(!v){v='v-'+Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('rosemary-visitor',v);}
+  return v;
+}
+function readingsCount(){
+  let n=localStorage.getItem('rosemary-readings');
+  if(n===null){n=localStorage.getItem('rosemary-readings-done')?1:0;localStorage.setItem('rosemary-readings',String(n));}
+  return parseInt(n,10)||0;
+}
+async function askRosemary(){
+  brainOut=null; brainCards=null;
+  const body={spread:mode===3?'past-present-future':'quick-pull',question:document.getElementById('q').value.trim(),
+    visitor_id:visitorId(),kdu:kduPurse(),readings_done:readingsCount()};
+  let res,data;
+  try{
+    const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),15000);
+    res=await fetch(BRAIN,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:ctl.signal});
+    clearTimeout(t);
+    data=await res.json();
+  }catch(e){return {local:true};}
+  if(res.status===402) return {blocked:true,note:`That will be ${data.cost_kdu||READING_KDU} Kudoken, honey. Your purse holds ${data.kdu}. Come back tomorrow, Rosemary tops you up.`};
+  if(!res.ok||!data||!data.ok||!Array.isArray(data.cards)) return {local:true};
+  const m=data.meter||{};
+  if(Number.isFinite(m.kdu_after)) localStorage.setItem('rosemary-kdu',String(m.kdu_after));
+  if(Number.isFinite(m.readings_done)) localStorage.setItem('rosemary-readings',String(m.readings_done));
+  localStorage.setItem('rosemary-readings-done','1');
+  brainOut=data;
+  brainCards=data.cards.map(c=>({card:DECK.cards.find(x=>x.number===c.number)||DECK.cards[0],reversed:!!c.reversed,brain:c}));
+  const note=m.first_reading_free?'First one is on Rosemary, honey.':`${m.cost_kdu} Kudoken, thank you kindly. ${m.kdu_after} left in your purse.`;
+  return {ok:true,note};
+}
+function dealFromBrain(){
+  const keep=brainOut, cards=brainCards;
+  deal(mode);
+  brainOut=keep; brainCards=cards; current=cards;
+  const positions = mode===1 ? ['The heart of it'] : ['Past','Present','Future'];
+  document.getElementById('table').innerHTML='<div class="spread shuffle">'+cards.map((p,i)=>slotHTML(p,positions[i],i)).join('')+'</div>';
+}
+function slotHTML(p,pos,i){
+  const meaning=p.brain&&p.brain.meaning?p.brain.meaning:(p.reversed?p.card.reversed:p.card.upright);
+  const says=p.brain&&p.brain.rosemary_says?p.brain.rosemary_says:(p.reversed?p.card.rosemary_reversed:p.card.rosemary_upright);
+  return `
+    <div class="slot" id="slot${i}">
+      <p class="pos">${pos}</p>
+      <div class="flip" role="button" tabindex="0" aria-label="Turn over the ${pos} card" onclick="reveal(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();reveal(${i});}">
+        <div class="inner">
+          <div class="face back"><img src="cards/back.webp" alt="Fruity Puppy Tarot card back"></div>
+          <div class="face front"><img class="${p.reversed?'rev':''}" src="${imgFor(p.card)}" alt="${p.card.number} ${p.card.name}, ${p.card.character}${p.reversed?', reversed':''}"></div>
+        </div>
+      </div>
+      <p class="tap">Tap to turn it over</p>
+      <div class="reading">
+        <h3>${p.card.number}. ${p.card.name}${p.reversed?' (reversed)':''}</h3>
+        <p class="kw">${p.card.character} &middot; ${p.card.keywords.join(' &middot; ')}</p>
+        <p>${meaning}</p>
+        <p class="rosemary">Rosemary says: &ldquo;${says}&rdquo;</p>
+      </div>
+    </div>`;
+}
+const esc=t=>String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function closeWithBrain(){
+  const b=brainOut, el=document.getElementById('closing');
+  el.innerHTML=`<h2>Rosemary ties it together</h2>
+    ${b.greeting?`<p>${esc(b.greeting)}</p>`:''}
+    <p>${esc(b.reading)}</p>
+    ${b.this_week?`<p><b>Your one thing this week:</b> ${esc(b.this_week)}</p>`:''}
+    ${b.closing?`<p class="note">${esc(b.closing)}</p>`:''}
+    <button class="primary" id="share">Copy my reading</button>`;
+  el.style.display='block';
+  document.getElementById('share').onclick=async()=>{
+    const text='Rosemary read my Fruity Puppy Tarot: '+current.map(p=>`${p.card.number} ${p.card.name}${p.reversed?' (reversed)':''} (${p.card.character})`).join(', ')+'. '+(b.this_week||'')+' Rosemary\'s booth, the Outlet Mall: outletmall.space';
+    try{await navigator.clipboard.writeText(text);document.getElementById('share').textContent='Copied. Go show somebody.';}
+    catch(e){document.getElementById('share').textContent='Copy blocked here, screenshot it, honey.';}
+  };
+}
 const mode1=document.getElementById('mode1'), mode3=document.getElementById('mode3');
 function setMode(n){mode=n;mode1.classList.toggle('on',n===1);mode3.classList.toggle('on',n===3);
   document.getElementById('pickMsg').textContent = n===1
     ? 'One card, honey. Shuffle, then touch the one that calls.'
     : 'Three cards: past, present, future. Shuffle, then touch your three.';}
 mode1.onclick=()=>setMode(1); mode3.onclick=()=>setMode(3);
-document.getElementById('dealBtn').onclick=()=>{const gate=readingGate();if(!gate.ok){document.getElementById('pickMsg').textContent=gate.note;return;}deal(mode);};
+document.getElementById('dealBtn').onclick=async()=>{
+  const msg=document.getElementById('pickMsg');
+  msg.textContent='Rosemary is shuffling, honey.';
+  const r=await askRosemary();
+  if(r.blocked){msg.textContent=r.note;return;}
+  if(r.local){const gate=readingGate();if(!gate.ok){msg.textContent=gate.note;return;}msg.textContent=gate.note;deal(mode);return;}
+  msg.textContent=r.note;
+  dealFromBrain();
+};
 
 function renderPicked(){
   const positions = mode===1 ? ['The heart of it'] : ['Past','Present','Future'];
@@ -271,9 +363,13 @@ function renderPicked(){
     </div>`).join('')+'</div>';
 }
 
-function shuffleAndFan(){
-  const gate=readingGate();
-  if(!gate.ok){document.getElementById('pickMsg').textContent=gate.note;return;}
+async function shuffleAndFan(){
+  if(shuffleBusy) return; shuffleBusy=true;
+  document.getElementById('pickMsg').textContent='Rosemary is shuffling, honey.';
+  const r=await askRosemary();
+  shuffleBusy=false;
+  if(r.blocked){document.getElementById('pickMsg').textContent=r.note;return;}
+  if(r.local){const gate=readingGate();if(!gate.ok){document.getElementById('pickMsg').textContent=gate.note;return;}}
   const stack=document.getElementById('deckStack');
   const fan=document.getElementById('fan');
   const msg=document.getElementById('pickMsg');
@@ -302,7 +398,7 @@ document.getElementById('shuffleBtn').onclick=shuffleAndFan;
 function pickCard(i,btn){
   if(picked.length>=mode) return;
   btn.classList.add('picked');
-  picked.push(fanDeck[i]);
+  picked.push(brainCards ? brainCards[picked.length] : fanDeck[i]);
   renderPicked();
   const left=mode-picked.length;
   document.getElementById('pickMsg').textContent = left>0
